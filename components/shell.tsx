@@ -1,11 +1,12 @@
 "use client";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import {
   House,
   Search,
   Heart,
+  Globe,
   Menu,
   X,
   ArrowRight,
@@ -31,24 +32,8 @@ export function Header() {
   const { t, locale, setLocale, favorites, openModal } = useApp();
   const path = usePathname();
   const router = useRouter();
-  const isHome = path === "/";
-  const [hasScrolled, setHasScrolled] = useState(false);
   const [menu, setMenu] = useState(false);
   const [q, setQ] = useState("");
-
-  useEffect(() => {
-    if (!isHome) return;
-
-    const updateHeader = () => {
-      const scrolled = window.scrollY > 0;
-      setHasScrolled(scrolled);
-      if (!scrolled) setMenu(false);
-    };
-
-    updateHeader();
-    window.addEventListener("scroll", updateHeader, { passive: true });
-    return () => window.removeEventListener("scroll", updateHeader);
-  }, [isHome]);
 
   const nav = [
     ["home", "/"],
@@ -58,94 +43,95 @@ export function Header() {
     ["pricing", "/pricing"],
   ];
   return (
-    <div
-      className={isHome ? "home-header" : "contents"}
-      hidden={isHome && !hasScrolled}
-    >
-      <div className="topbar">
-        <div className="container">
-          <span>{t("demo")}</span>
+    <header className="header">
+      <div className="header-inner">
+        <Logo />
+        <form
+          className="header-search"
+          onSubmit={(e) => {
+            e.preventDefault();
+            router.push(`/search?q=${encodeURIComponent(q)}`);
+          }}
+        >
+          <Search size={15} />
+          <input
+            aria-label={t("search")}
+            placeholder={t("searchPlaceholder")}
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+          />
+          <button aria-label={t("search")}>
+            <ArrowRight size={15} />
+          </button>
+        </form>
+        <nav
+          id="site-navigation"
+          aria-label={t("menu")}
+          className={menu ? "nav nav-open" : "nav"}
+        >
+          {nav.map(([label, url]) => (
+            <Link
+              key={label}
+              href={url}
+              onClick={() => setMenu(false)}
+              className={
+                url === path ||
+                (url === "/search" && path.startsWith("/professional"))
+                  ? "active"
+                  : ""
+              }
+            >
+              {t(label)}
+            </Link>
+          ))}
+          <div className="nav-account">
+            {(["login", "register"] as const).map((action) => (
+              <button
+                key={action}
+                type="button"
+                className={action === "login" ? "button outline" : "button"}
+                onClick={() => {
+                  setMenu(false);
+                  openModal({ type: action });
+                }}
+              >
+                {t(action)}
+              </button>
+            ))}
+          </div>
+        </nav>
+        <div className="header-actions">
+          <Link
+            className="icon-button favorite-nav"
+            href="/search?favorites=1"
+            aria-label={t("favorites")}
+            onClick={() => setMenu(false)}
+          >
+            <Heart size={18} />
+            {favorites.length > 0 && <span>{favorites.length}</span>}
+          </Link>
           <button
+            type="button"
+            className="icon-button"
             aria-label={t("language")}
+            title={t("language")}
             onClick={() => setLocale(locale === "ka" ? "en" : "ka")}
           >
-            <b className={locale === "ka" ? "active" : ""}>GE</b>
-            <span>/</span>
-            <b className={locale === "en" ? "active" : ""}>EN</b>
+            <Globe size={18} aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            className="icon-button mobile-menu"
+            aria-label={t("menu")}
+            aria-controls="site-navigation"
+            aria-expanded={menu}
+            onClick={() => setMenu(!menu)}
+          >
+            {menu ? <X size={19} /> : <Menu size={19} />}
           </button>
         </div>
       </div>
-      <header className="header">
-        <div className="header-inner">
-          <Logo />
-          <form
-            className="header-search"
-            onSubmit={(e) => {
-              e.preventDefault();
-              router.push(`/search?q=${encodeURIComponent(q)}`);
-            }}
-          >
-            <Search size={15} />
-            <input
-              aria-label={t("search")}
-              placeholder={t("searchPlaceholder")}
-              value={q}
-              onChange={(e) => setQ(e.target.value)}
-            />
-            <button aria-label={t("search")}>
-              <ArrowRight size={15} />
-            </button>
-          </form>
-          <nav aria-label={t("menu")} className={menu ? "nav nav-open" : "nav"}>
-            {nav.map(([label, url]) => (
-              <Link
-                key={label}
-                href={url}
-                onClick={() => setMenu(false)}
-                className={
-                  url === path ||
-                  (url === "/search" && path.startsWith("/professional"))
-                    ? "active"
-                    : ""
-                }
-              >
-                {t(label)}
-              </Link>
-            ))}
-          </nav>
-          <div className="header-actions">
-            <Link
-              className="icon-button favorite-nav"
-              href="/search?favorites=1"
-              aria-label={t("favorites")}
-            >
-              <Heart size={20} />
-              {favorites.length > 0 && <span>{favorites.length}</span>}
-            </Link>
-            <button
-              className="button outline login-button"
-              onClick={() => openModal({ type: "login" })}
-            >
-              {t("login")}
-            </button>
-            <button
-              className="button register-button"
-              onClick={() => openModal({ type: "register" })}
-            >
-              {t("register")}
-            </button>
-            <button
-              className="icon-button mobile-menu"
-              aria-label={t("menu")}
-              aria-expanded={menu}
-              onClick={() => setMenu(!menu)}
-            >
-              {menu ? <X /> : <Menu />}
-            </button>
-          </div>
-        </div>
-      </header>
-    </div>
+    </header>
   );
 }
 export function Footer() {

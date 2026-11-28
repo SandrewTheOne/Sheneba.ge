@@ -9,8 +9,7 @@ with sync_playwright() as p:
  errors=[];bad_images=[]
  page.on('pageerror',lambda e:errors.append(str(e)))
  page.goto('http://127.0.0.1:3000/',wait_until='networkidle')
- page.mouse.wheel(0,120)
- page.get_by_role('button',name='ენის შეცვლა').click()
+ page.get_by_role('banner').get_by_role('button',name='ენის შეცვლა').click()
  page.goto('http://127.0.0.1:3000/search?budget=10-15&type=house&location=tbilisi',wait_until='networkidle')
  expect(page.get_by_role('heading',name='Found 3 professionals')).to_be_visible()
  assert page.locator('.professional-card').count()==3

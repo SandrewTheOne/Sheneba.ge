@@ -130,14 +130,6 @@ export function QuickSearch() {
           {t("search")}
         </button>
       </form>
-      <div className="popular-services">
-        <strong>{t("popularServices")}</strong>
-        {categories.slice(0, 6).map((c) => (
-          <Link key={c.id} href={`/search?category=${c.id}`}>
-            {c.profession[locale]}
-          </Link>
-        ))}
-      </div>
     </div>
   );
 }
@@ -226,7 +218,6 @@ export function Home() {
         <div className="container hero-content">
           <span className="hero-eyebrow">{t("heroEyebrow")}</span>
           <h1>{t("heroTitle")}</h1>
-          <p>{t("heroText")}</p>
           <div className="hero-actions">
             <Link href="/search" className="button">
               {t("findProfessional")}
