@@ -16,14 +16,14 @@ import {
   Youtube,
 } from "lucide-react";
 import { useApp } from "./provider";
-export function Logo({ showTagline = true }: { showTagline?: boolean }) {
-  const { t } = useApp();
+export function Logo() {
+  const {t} = useApp();
   return (
     <Link href="/" className="logo">
       <House size={35} strokeWidth={1.7} />
       <span>
         <strong>Sheneba.ge</strong>
-        {showTagline && <small>{t("brandTagline")}</small>}
+        <small>{t("brandTagline")}</small>
       </span>
     </Link>
   );
@@ -72,7 +72,7 @@ export function Header() {
   return (
     <header className="header container" data-expanded={expanded}>
       <div className="header-brand glass-panel" inert={expanded}>
-        <Logo showTagline={false} />
+        <Logo />
       </div>
       <div className="header-inner glass-panel">
         <form

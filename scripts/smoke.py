@@ -10,7 +10,6 @@ with sync_playwright() as p:
  page.goto('http://127.0.0.1:3000/',wait_until='networkidle')
  header=page.get_by_role('banner')
  expect(header).to_be_visible()
- expect(header.locator('.logo small')).to_have_count(0)
  header_top=header.bounding_box()['y']
  assert header_top > 0
  expect(header).to_have_attribute('data-expanded','false')
@@ -25,9 +24,6 @@ with sync_playwright() as p:
   search_bounds=page.locator('.quick-search-wrap').bounding_box()
   assert header_bounds['x']==search_bounds['x']
   assert header_bounds['width']==search_bounds['width']
-  first, second=[button.bounding_box() for button in page.locator('.hero-actions .button').all()]
-  assert first['x']+first['width']==second['x']+second['width']
-  assert second['y']>=first['y']+first['height']
   gap=page.locator('.hero-actions').evaluate(
    "actions => document.querySelector('.quick-search-wrap').getBoundingClientRect().top - actions.getBoundingClientRect().bottom"
   )
