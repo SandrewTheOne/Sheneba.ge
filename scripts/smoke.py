@@ -8,9 +8,10 @@ with sync_playwright() as p:
  errors=[]
  page.on('pageerror',lambda e:errors.append(str(e)))
  page.goto('http://127.0.0.1:3000/',wait_until='networkidle')
- header=page.locator('.home-header')
- expect(header).to_be_hidden()
- assert page.locator('.hero').bounding_box()['y']==0
+ header=page.get_by_role('banner')
+ expect(header).to_be_visible()
+ assert header.bounding_box()['y']==0
+ assert page.locator('.hero').bounding_box()['y']==header.bounding_box()['height']
  expect(page.locator('.stat-card')).to_have_count(4)
  expect(page.locator('.stat-card small')).to_have_count(0)
  page.screenshot(path=str(out/'home-desktop.png'),full_page=True)
@@ -22,11 +23,12 @@ with sync_playwright() as p:
  page.set_viewport_size({'width':1440,'height':1000})
  print('home',page.title(),page.locator('.professional-card').count())
  page.mouse.wheel(0,120)
- expect(header).to_be_visible()
- page.get_by_role('button',name='ენის შეცვლა').click()
+ page.wait_for_function('window.scrollY > 0')
+ assert header.bounding_box()['y']==0
+ header.get_by_role('button',name='ენის შეცვლა').click()
  page.get_by_role('heading',name='Find a trusted professional for your next project').wait_for()
  page.evaluate('window.scrollTo({top: 0, behavior: "instant"})')
- expect(header).to_be_hidden()
+ expect(header).to_be_visible()
  page.get_by_role('button',name='Search',exact=True).last.click()
  page.wait_for_url('**/search?**');page.locator('.professional-card').first.wait_for();page.wait_for_load_state('networkidle')
  print('quick-search',page.url,page.locator('.professional-card').count())
