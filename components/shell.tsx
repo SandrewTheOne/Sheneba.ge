@@ -43,7 +43,7 @@ export function Header() {
     ["pricing", "/pricing"],
   ];
   return (
-    <header className="header">
+    <header className="header container glass-panel">
       <div className="header-inner">
         <Logo />
         <form
