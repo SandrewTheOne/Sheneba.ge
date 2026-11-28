@@ -403,38 +403,39 @@ small {
   position: relative;
   margin-top: calc(-1 * var(--quick-search-overlap));
   border: 1px solid #ffffffb3;
-  border-radius: 22px;
-  padding: 17px 18px 14px;
-  box-shadow: 0 12px 34px #163a2626;
+  border-radius: 18px;
+  padding: 12px 13px;
+  box-shadow: 0 8px 26px #163a2621;
   font-family: "Noto Sans Georgian", Arial, "DejaVu Sans", sans-serif;
   z-index: 2;
 }
 @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
   .quick-search-wrap {
-    background: #f2faf5bd;
+    background: rgb(242 250 245 / 65%);
     -webkit-backdrop-filter: blur(16px) saturate(125%);
     backdrop-filter: blur(16px) saturate(125%);
   }
 }
 .quick-search {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1.1fr)) minmax(0, 1fr) 150px;
-  gap: 10px;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) max-content;
+  gap: 8px;
 }
 .quick-search > label {
   display: flex;
   align-items: center;
-  gap: 11px;
+  gap: 8px;
   border: 1px solid #ffffffb3;
-  border-radius: 15px;
-  background: #ffffff66;
-  padding: 9px 11px;
+  border-radius: 12px;
+  background: rgb(255 255 255 / 32%);
+  padding: 6px 9px;
   min-width: 0;
   color: var(--green);
 }
 .quick-search label > svg {
   flex-shrink: 0;
-  width: 21px;
+  width: 18px;
+  height: 18px;
 }
 .quick-search label > span {
   min-width: 0;
@@ -442,22 +443,23 @@ small {
 }
 .quick-search small {
   display: block;
-  margin: 0 0 4px 3px;
-  color: #3f5e50;
-  font-size: 0.875rem;
+  margin: 0 0 3px 2px;
+  color: #345346;
+  font-size: 0.75rem;
   font-weight: 500;
+  line-height: 1.4;
 }
 .quick-search select,
 .quick-search input {
   width: 100%;
-  min-height: 36px;
-  padding: 6px 10px;
+  min-height: 34px;
+  padding: 5px 8px;
   border: 1px solid #a3b9ae;
-  border-radius: 11px;
-  background: #fffffff0;
+  border-radius: 9px;
+  background: rgb(255 255 255 / 88%);
   color: var(--green-dark);
   font-weight: 600;
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   line-height: 1.4;
   outline-offset: 2px;
 }
@@ -466,7 +468,7 @@ small {
 }
 .quick-search select {
   appearance: none;
-  padding-right: 28px;
+  padding-right: 23px;
   text-overflow: ellipsis;
 }
 .quick-search-choice {
@@ -475,10 +477,10 @@ small {
 .quick-search-choice::after {
   content: "";
   position: absolute;
-  right: 13px;
-  bottom: 16px;
-  width: 7px;
-  height: 7px;
+  right: 10px;
+  bottom: 15px;
+  width: 6px;
+  height: 6px;
   border-right: 2px solid currentColor;
   border-bottom: 2px solid currentColor;
   transform: rotate(45deg);
@@ -503,7 +505,7 @@ small {
     box-shadow: 0 12px 28px #163a2626;
   }
   .quick-search option {
-    padding: 7px 9px;
+    padding: 6px 8px;
     border-radius: 8px;
   }
   .quick-search option:is(:checked, :hover, :focus-visible) {
@@ -511,26 +513,26 @@ small {
   }
 }
 .search-submit {
-  height: 100%;
-  border-radius: 14px;
-  font-size: 14px;
+  align-self: center;
+  justify-self: end;
+  border-radius: 9px;
+  padding-inline: 14px;
 }
 .popular-services {
   display: flex;
-  gap: 12px;
+  flex-wrap: wrap;
+  gap: 5px 8px;
   align-items: center;
-  margin: 13px 0 0;
-  white-space: nowrap;
-  overflow: auto;
-  font-size: 0.8125rem;
+  margin: 9px 0 0;
+  font-size: 0.75rem;
 }
 .popular-services strong {
   color: #52665b;
 }
 .popular-services a {
-  background: #ffffffb3;
+  background: rgb(255 255 255 / 63%);
   border-radius: 20px;
-  padding: 3px 10px;
+  padding: 3px 8px;
   color: #3f5e50;
 }
 .popular-services a:hover {
@@ -2294,7 +2296,6 @@ small {
   }
   .search-submit {
     grid-column: 1/-1;
-    min-height: 42px;
   }
   .steps-grid {
     gap: 12px;
@@ -2615,19 +2616,6 @@ small {
     font-size: 11px;
     min-height: 42px;
     padding: 10px 16px;
-  }
-  .quick-search-wrap {
-    padding: 13px;
-  }
-  .quick-search label {
-    padding: 9px 8px;
-    gap: 7px;
-  }
-  .quick-search label > svg {
-    width: 18px;
-  }
-  .popular-services {
-    gap: 7px;
   }
   .stats-row {
     grid-template-columns: repeat(2, 1fr);
@@ -3356,16 +3344,6 @@ small {
 @media (max-width: 600px) {
   .quick-search {
     grid-template-columns: 1fr;
-  }
-  .quick-search > label {
-    padding: 10px 12px;
-    gap: 12px;
-  }
-  .quick-search label > svg {
-    width: 21px;
-  }
-  .popular-services {
-    margin-top: 12px;
   }
   .results-grid {
     grid-template-columns: 1fr;
