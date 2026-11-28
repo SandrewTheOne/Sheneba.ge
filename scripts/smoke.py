@@ -10,14 +10,19 @@ with sync_playwright() as p:
  page.goto('http://127.0.0.1:3000/',wait_until='networkidle')
  header=page.get_by_role('banner')
  expect(header).to_be_visible()
- assert header.bounding_box()['y']==0
- assert page.locator('.hero').bounding_box()['y']==header.bounding_box()['height']
+ header_top=header.bounding_box()['y']
+ assert header_top > 0
+ assert page.locator('.hero').bounding_box()['y'] < header_top
  expect(page.locator('.stat-card')).to_have_count(4)
  expect(page.locator('.stat-card small')).to_have_count(0)
  page.screenshot(path=str(out/'home-desktop.png'),full_page=True)
  for width, height in ((1440, 1000), (320, 844)):
   page.set_viewport_size({'width':width,'height':height})
   assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+  header_bounds=header.bounding_box()
+  search_bounds=page.locator('.quick-search-wrap').bounding_box()
+  assert header_bounds['x']==search_bounds['x']
+  assert header_bounds['width']==search_bounds['width']
   gap=page.locator('.hero-actions').evaluate(
    "actions => document.querySelector('.quick-search-wrap').getBoundingClientRect().top - actions.getBoundingClientRect().bottom"
   )
@@ -26,7 +31,7 @@ with sync_playwright() as p:
  print('home',page.title(),page.locator('.professional-card').count())
  page.mouse.wheel(0,120)
  page.wait_for_function('window.scrollY > 0')
- assert header.bounding_box()['y']==0
+ assert header.bounding_box()['y']==header_top
  header.get_by_role('button',name='ენის შეცვლა').click()
  page.get_by_role('heading',name='Find a trusted professional for your next project').wait_for()
  page.evaluate('window.scrollTo({top: 0, behavior: "instant"})')

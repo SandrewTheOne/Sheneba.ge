@@ -34,7 +34,7 @@ export function QuickSearch() {
   const [location, setLocation] = useState("");
   const [budget, setBudget] = useState("");
   return (
-    <div className="quick-search-wrap">
+    <div className="quick-search-wrap glass-panel">
       <form
         className="quick-search"
         onSubmit={(e) => {
