@@ -126,7 +126,7 @@ export function QuickSearch() {
           </span>
         </label>
         <button className="button search-submit">
-          <Search size={20} />
+          <Search size={16} />
           {t("search")}
         </button>
       </form>
