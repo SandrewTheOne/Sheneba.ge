@@ -271,12 +271,6 @@ small {
   width: 30px;
   height: 30px;
 }
-.header .logo small {
-  margin-top: 2px;
-  font-size: 9px;
-  letter-spacing: 0;
-  color: inherit;
-}
 .header-search {
   display: none;
   align-items: center;
@@ -434,14 +428,22 @@ small {
   text-shadow: 0 1px 12px #0004;
 }
 .hero-actions {
-  display: flex;
-  gap: 14px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  width: min(100%, 14rem);
   margin-top: auto;
 }
 .hero-actions .button {
+  justify-content: space-between;
   font-size: 13px;
   min-height: 43px;
-  padding: 11px 25px;
+  padding: 11px 14px;
+  text-align: left;
+  white-space: normal;
+}
+.hero-actions .button svg {
+  flex-shrink: 0;
 }
 .hero-actions .button:first-child {
   border-color: #86aa96;
@@ -2558,9 +2560,6 @@ small {
   .logo small {
     font-size: 6px;
   }
-  .header .logo small {
-    display: none;
-  }
   .header .logo strong {
     font-size: 18px;
   }
@@ -2597,10 +2596,6 @@ small {
     margin-top: 14px;
     max-width: 540px;
     line-height: 1.45;
-  }
-  .hero-actions {
-    flex-wrap: wrap;
-    gap: 10px;
   }
   .hero-actions .button {
     font-size: 11px;
