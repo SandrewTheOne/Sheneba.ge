@@ -1,4 +1,4 @@
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 import json
 from pathlib import Path
 out=Path(__file__).resolve().parents[1]/'validation';out.mkdir(exist_ok=True)
@@ -8,10 +8,25 @@ with sync_playwright() as p:
  errors=[]
  page.on('pageerror',lambda e:errors.append(str(e)))
  page.goto('http://127.0.0.1:3000/',wait_until='networkidle')
+ header=page.locator('.home-header')
+ expect(header).to_be_hidden()
+ assert page.locator('.hero').bounding_box()['y']==0
+ expect(page.locator('.stat-card')).to_have_count(4)
+ expect(page.locator('.stat-card small')).to_have_count(0)
  page.screenshot(path=str(out/'home-desktop.png'),full_page=True)
+ page.set_viewport_size({'width':320,'height':844})
+ assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+ assert page.locator('.hero-actions').evaluate(
+  "actions => actions.getBoundingClientRect().bottom < document.querySelector('.quick-search-wrap').getBoundingClientRect().top"
+ )
+ page.set_viewport_size({'width':1440,'height':1000})
  print('home',page.title(),page.locator('.professional-card').count())
+ page.mouse.wheel(0,120)
+ expect(header).to_be_visible()
  page.get_by_role('button',name='ენის შეცვლა').click()
  page.get_by_role('heading',name='Find a trusted professional for your next project').wait_for()
+ page.evaluate('window.scrollTo({top: 0, behavior: "instant"})')
+ expect(header).to_be_hidden()
  page.get_by_role('button',name='Search',exact=True).last.click()
  page.wait_for_url('**/search?**');page.locator('.professional-card').first.wait_for();page.wait_for_load_state('networkidle')
  print('quick-search',page.url,page.locator('.professional-card').count())

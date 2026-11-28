@@ -6,7 +6,7 @@ import { Modals } from "@/components/modals";
 export const metadata: Metadata = {
   icons: { icon: "/favicon.svg" },
   title: {
-    default: "Sheneba.ge — Architecture, Design & Construction",
+    default: "Sheneba.ge | Architecture, Design & Construction",
     template: "%s | Sheneba.ge",
   },
   description:

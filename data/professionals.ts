@@ -259,8 +259,8 @@ export const professionals: Professional[] = seeds.map((s, i) => {
     education: [
       {
         degree: {
-          ka: "ბაკალავრიატი — არქიტექტურა და ინჟინერია",
-          en: "Bachelor — Architecture & Engineering",
+          ka: "ბაკალავრიატი (არქიტექტურა და ინჟინერია)",
+          en: "Bachelor (Architecture & Engineering)",
         },
         institution: {
           ka: "საქართველოს ტექნიკური უნივერსიტეტი",
@@ -270,8 +270,8 @@ export const professionals: Professional[] = seeds.map((s, i) => {
       },
       {
         degree: {
-          ka: "მაგისტრატურა — დიზაინი და დაგეგმარება",
-          en: "Master — Design & Planning",
+          ka: "მაგისტრატურა (დიზაინი და დაგეგმარება)",
+          en: "Master (Design & Planning)",
         },
         institution: {
           ka: "თბილისის სახელმწიფო სამხატვრო აკადემია",
@@ -319,7 +319,7 @@ export const professionals: Professional[] = seeds.map((s, i) => {
     responseRate: 92 + (i % 7),
     workingHours: { ka: "ორშ–პარ, 10:00–19:00", en: "Mon–Fri, 10:00–19:00" },
     about: {
-      ka: `${s[1]} არის გამოცდილებაზე და დეტალებზე ორიენტირებული ${cat.name.ka.toLowerCase()}ს გუნდი. ${s[6]} წლის განმავლობაში ვქმნით სივრცეებს, რომლებიც აერთიანებს ესთეტიკას, ფუნქციურობას და ჩვენს კლიენტთა ინდივიდუალურ ხედვას. ვმუშაობთ როგორც კერძო, ისე კომერციულ პროექტებზე — საწყისი კონცეფციიდან საბოლოო შედეგამდე. ჩვენი მიდგომა ემყარება ღია კომუნიკაციას, გამჭვირვალე ბიუჯეტს და ხარისხიან შესრულებას.`,
+      ka: `${s[1]} არის გამოცდილებაზე და დეტალებზე ორიენტირებული ${cat.name.ka.toLowerCase()}ს გუნდი. ${s[6]} წლის განმავლობაში ვქმნით სივრცეებს, რომლებიც აერთიანებს ესთეტიკას, ფუნქციურობას და ჩვენს კლიენტთა ინდივიდუალურ ხედვას. ვმუშაობთ როგორც კერძო, ისე კომერციულ პროექტებზე საწყისი კონცეფციიდან საბოლოო შედეგამდე. ჩვენი მიდგომა ემყარება ღია კომუნიკაციას, გამჭვირვალე ბიუჯეტს და ხარისხიან შესრულებას.`,
       en: `${s[2]} brings ${s[6]} years of thoughtful, detail-focused expertise in ${cat.name.en.toLowerCase()}. We create spaces that balance aesthetics, function, and each client’s individual vision. Our work spans private residences and commercial projects, from the first concept through to the final detail. Clear communication, transparent budgets, and careful execution are at the heart of everything we do.`,
     },
     team: [
@@ -331,7 +331,7 @@ export const professionals: Professional[] = seeds.map((s, i) => {
         },
         experience: s[6],
         bio: {
-          ka: "ხელმძღვანელობს საცხოვრებელ და კომერციულ პროექტებს კონცეფციიდან დასრულებამდე. სპეციალიზაცია — მდგრადი არქიტექტურა.",
+          ka: "ხელმძღვანელობს საცხოვრებელ და კომერციულ პროექტებს კონცეფციიდან დასრულებამდე. სპეციალიზებულია მდგრად არქიტექტურაში.",
           en: "Leads residential and commercial projects from concept to completion, with a focus on sustainable architecture.",
         },
       },
@@ -359,24 +359,24 @@ export const professionals: Professional[] = seeds.map((s, i) => {
         name: "Knauf",
         years: 6,
         bio: {
-          ka: "სადემონსტრაციო პარტნიორი — სამშენებლო სისტემები და ტექნიკური კონსულტაცია.",
-          en: "Demo partner — building systems and technical consultation.",
+          ka: "სადემონსტრაციო პარტნიორი (სამშენებლო სისტემები და ტექნიკური კონსულტაცია).",
+          en: "Demo partner for building systems and technical consultation.",
         },
       },
       {
         name: "Caparol",
         years: 4,
         bio: {
-          ka: "სადემონსტრაციო პარტნიორი — ფასადისა და ინტერიერის დასრულების მასალები.",
-          en: "Demo partner — facade and interior finishing materials.",
+          ka: "სადემონსტრაციო პარტნიორი (ფასადისა და ინტერიერის დასრულების მასალები).",
+          en: "Demo partner for facade and interior finishing materials.",
         },
       },
       {
         name: "Heidelberg Materials",
         years: 5,
         bio: {
-          ka: "სადემონსტრაციო პარტნიორი — კონსტრუქციული მასალები და ბეტონის ტექნოლოგიები.",
-          en: "Demo partner — structural materials and concrete technologies.",
+          ka: "სადემონსტრაციო პარტნიორი (კონსტრუქციული მასალები და ბეტონის ტექნოლოგიები).",
+          en: "Demo partner for structural materials and concrete technologies.",
         },
       },
     ],
