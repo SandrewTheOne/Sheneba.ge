@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   House,
   Search,
@@ -34,6 +34,33 @@ export function Header() {
   const router = useRouter();
   const [menu, setMenu] = useState(false);
   const [q, setQ] = useState("");
+  const [expanded, setExpanded] = useState(false);
+
+  useEffect(() => {
+    const scrollThreshold = 24;
+    let turningPoint = window.scrollY;
+    let isExpanded = turningPoint > scrollThreshold;
+    setExpanded(isExpanded);
+
+    function updateHeader() {
+      const position = window.scrollY;
+      turningPoint = isExpanded
+        ? Math.max(turningPoint, position)
+        : Math.min(turningPoint, position);
+
+      const nextExpanded = position > scrollThreshold && (isExpanded
+        ? turningPoint - position < scrollThreshold
+        : position - turningPoint >= scrollThreshold);
+      if (nextExpanded === isExpanded) return;
+
+      isExpanded = nextExpanded;
+      turningPoint = position;
+      setExpanded(nextExpanded);
+    }
+
+    window.addEventListener("scroll", updateHeader, { passive: true });
+    return () => window.removeEventListener("scroll", updateHeader);
+  }, []);
 
   const nav = [
     ["home", "/"],
@@ -43,9 +70,11 @@ export function Header() {
     ["pricing", "/pricing"],
   ];
   return (
-    <header className="header container glass-panel">
-      <div className="header-inner">
+    <header className="header container" data-expanded={expanded}>
+      <div className="header-brand glass-panel" inert={expanded}>
         <Logo />
+      </div>
+      <div className="header-inner glass-panel">
         <form
           className="header-search"
           onSubmit={(e) => {
