@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   House,
   Search,
@@ -31,8 +31,25 @@ export function Header() {
   const { t, locale, setLocale, favorites, openModal } = useApp();
   const path = usePathname();
   const router = useRouter();
+  const isHome = path === "/";
+  const [hasScrolled, setHasScrolled] = useState(false);
   const [menu, setMenu] = useState(false);
   const [q, setQ] = useState("");
+
+  useEffect(() => {
+    if (!isHome) return;
+
+    const updateHeader = () => {
+      const scrolled = window.scrollY > 0;
+      setHasScrolled(scrolled);
+      if (!scrolled) setMenu(false);
+    };
+
+    updateHeader();
+    window.addEventListener("scroll", updateHeader, { passive: true });
+    return () => window.removeEventListener("scroll", updateHeader);
+  }, [isHome]);
+
   const nav = [
     ["home", "/"],
     ["professionals", "/search"],
@@ -41,7 +58,10 @@ export function Header() {
     ["pricing", "/pricing"],
   ];
   return (
-    <>
+    <div
+      className={isHome ? "home-header" : "contents"}
+      hidden={isHome && !hasScrolled}
+    >
       <div className="topbar">
         <div className="container">
           <span>{t("demo")}</span>
@@ -125,7 +145,7 @@ export function Header() {
           </div>
         </div>
       </header>
-    </>
+    </div>
   );
 }
 export function Footer() {

@@ -55,7 +55,7 @@ export function QuickSearch() {
       >
         <label>
           <CategoryIcon id={cat} />
-          <span>
+          <span className="quick-search-choice">
             <small>{t("need")}</small>
             <select
               value={cat}
@@ -73,7 +73,7 @@ export function QuickSearch() {
         </label>
         <label>
           <House size={22} />
-          <span>
+          <span className="quick-search-choice">
             <small>{t("projectType")}</small>
             <select
               value={type}
@@ -109,7 +109,7 @@ export function QuickSearch() {
         </label>
         <label>
           <Layers size={22} />
-          <span>
+          <span className="quick-search-choice">
             <small>{t("budget")}</small>
             <select
               value={budget}
@@ -219,7 +219,7 @@ export function Pricing({ standalone = false }: { standalone?: boolean }) {
 export function Home() {
   const { t, locale, openModal } = useApp();
   return (
-    <main>
+    <main className="home-page">
       <section className="hero">
         <img className="hero-image" src="/images/hero.png" alt="" />
         <div className="hero-shade" />
@@ -250,27 +250,23 @@ export function Home() {
               icon: Users,
               n: "500+",
               title: "professionalsStat",
-              desc: "verifiedStat",
             },
             {
               icon: FileText,
               n: "1200+",
               title: "projectsStat",
-              desc: "realProjects",
             },
             {
               icon: Star,
               n: "4.8",
               title: "ratingStat",
-              desc: "trustedReviews",
             },
             {
               icon: MapPin,
               n: "20+",
               title: "citiesStat",
-              desc: "acrossGeorgia",
             },
-          ].map(({ icon: Icon, n, title, desc }, i) => (
+          ].map(({ icon: Icon, n, title }, i) => (
             <div className="stat-card" key={title}>
               <span className={`stat-icon ${i === 2 ? "gold-bg" : ""}`}>
                 <Icon size={30} strokeWidth={1.6} />
@@ -278,7 +274,6 @@ export function Home() {
               <div>
                 <strong>{n}</strong>
                 <h3>{t(title)}</h3>
-                <small>{t(desc)}</small>
               </div>
             </div>
           ))}

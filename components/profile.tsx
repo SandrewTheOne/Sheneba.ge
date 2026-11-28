@@ -254,7 +254,7 @@ export function Profile({
                     onClick={() =>
                       openModal({
                         type: "certificate",
-                        text: `${e.degree[locale]} — ${e.institution[locale]}, ${e.year}. ${t("certificateDetail")}`,
+                        text: `${e.degree[locale]}, ${e.institution[locale]}, ${e.year}. ${t("certificateDetail")}`,
                       })
                     }
                   >
@@ -407,7 +407,7 @@ export function Profile({
           </div>
           <div className="profile-quote">
             <blockquote>{t("quote")}</blockquote>
-            <p>— {p.name[locale]}</p>
+            <p>{p.name[locale]}</p>
             <img src="/images/garden.png" alt="" />
           </div>
         </aside>
