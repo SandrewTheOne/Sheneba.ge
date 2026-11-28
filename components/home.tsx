@@ -216,8 +216,10 @@ export function Home() {
         <img className="hero-image" src="/images/hero.png" alt="" />
         <div className="hero-shade" />
         <div className="container hero-content">
-          <span className="hero-eyebrow">{t("heroEyebrow")}</span>
-          <h1>{t("heroTitle")}</h1>
+          <div>
+            <span className="hero-eyebrow">{t("heroEyebrow")}</span>
+            <h1>{t("heroTitle")}</h1>
+          </div>
           <div className="hero-actions">
             <Link href="/search" className="button">
               {t("findProfessional")}

@@ -15,11 +15,13 @@ with sync_playwright() as p:
  expect(page.locator('.stat-card')).to_have_count(4)
  expect(page.locator('.stat-card small')).to_have_count(0)
  page.screenshot(path=str(out/'home-desktop.png'),full_page=True)
- page.set_viewport_size({'width':320,'height':844})
- assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
- assert page.locator('.hero-actions').evaluate(
-  "actions => actions.getBoundingClientRect().bottom < document.querySelector('.quick-search-wrap').getBoundingClientRect().top"
- )
+ for width, height in ((1440, 1000), (320, 844)):
+  page.set_viewport_size({'width':width,'height':height})
+  assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+  gap=page.locator('.hero-actions').evaluate(
+   "actions => document.querySelector('.quick-search-wrap').getBoundingClientRect().top - actions.getBoundingClientRect().bottom"
+  )
+  assert 13 <= gap <= 15
  page.set_viewport_size({'width':1440,'height':1000})
  print('home',page.title(),page.locator('.professional-card').count())
  page.mouse.wheel(0,120)
