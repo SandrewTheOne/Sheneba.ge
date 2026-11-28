@@ -12,6 +12,7 @@ with sync_playwright() as p:
  expect(header).to_be_visible()
  header_top=header.bounding_box()['y']
  assert header_top > 0
+ expect(header).to_have_attribute('data-expanded','false')
  assert page.locator('.hero').bounding_box()['y'] < header_top
  expect(page.locator('.stat-card')).to_have_count(4)
  expect(page.locator('.stat-card small')).to_have_count(0)
@@ -30,12 +31,13 @@ with sync_playwright() as p:
  page.set_viewport_size({'width':1440,'height':1000})
  print('home',page.title(),page.locator('.professional-card').count())
  page.mouse.wheel(0,120)
- page.wait_for_function('window.scrollY > 0')
+ expect(header).to_have_attribute('data-expanded','true')
+ expect(header.locator('.header-brand')).to_have_attribute('inert','')
  assert header.bounding_box()['y']==header_top
  header.get_by_role('button',name='ენის შეცვლა').click()
  page.get_by_role('heading',name='Find a trusted professional for your next project').wait_for()
  page.evaluate('window.scrollTo({top: 0, behavior: "instant"})')
- expect(header).to_be_visible()
+ expect(header).to_have_attribute('data-expanded','false')
  page.get_by_role('button',name='Search',exact=True).last.click()
  page.wait_for_url('**/search?**');page.locator('.professional-card').first.wait_for();page.wait_for_load_state('networkidle')
  print('quick-search',page.url,page.locator('.professional-card').count())
