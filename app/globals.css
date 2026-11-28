@@ -368,6 +368,10 @@ small {
 }
 .hero-content {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: inherit;
+  gap: 21px;
   padding-top: 42px;
   padding-bottom: calc(var(--quick-search-overlap) + 14px);
   color: white;
@@ -384,14 +388,14 @@ small {
   line-height: 1.32;
   letter-spacing: -0.8px;
   white-space: pre-line;
-  margin: 12px 0 12px;
+  margin: 12px 0 0;
   max-width: 720px;
   text-shadow: 0 1px 12px #0004;
 }
 .hero-actions {
   display: flex;
   gap: 14px;
-  margin-top: 21px;
+  margin-top: auto;
 }
 .hero-actions .button {
   font-size: 13px;
@@ -2562,7 +2566,6 @@ small {
   .hero-actions {
     flex-wrap: wrap;
     gap: 10px;
-    margin-top: 23px;
   }
   .hero-actions .button {
     font-size: 11px;
