@@ -34,30 +34,14 @@ export function Header() {
   const router = useRouter();
   const [menu, setMenu] = useState(false);
   const [q, setQ] = useState("");
-  const [expanded, setExpanded] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const scrollThreshold = 24;
-    let turningPoint = window.scrollY;
-    let isExpanded = turningPoint > scrollThreshold;
-    setExpanded(isExpanded);
-
     function updateHeader() {
-      const position = window.scrollY;
-      turningPoint = isExpanded
-        ? Math.max(turningPoint, position)
-        : Math.min(turningPoint, position);
-
-      const nextExpanded = position > scrollThreshold && (isExpanded
-        ? turningPoint - position < scrollThreshold
-        : position - turningPoint >= scrollThreshold);
-      if (nextExpanded === isExpanded) return;
-
-      isExpanded = nextExpanded;
-      turningPoint = position;
-      setExpanded(nextExpanded);
+      setScrolled(window.scrollY > 24);
     }
 
+    updateHeader();
     window.addEventListener("scroll", updateHeader, { passive: true });
     return () => window.removeEventListener("scroll", updateHeader);
   }, []);
@@ -70,11 +54,9 @@ export function Header() {
     ["pricing", "/pricing"],
   ];
   return (
-    <header className="header container" data-expanded={expanded}>
-      <div className="header-brand glass-panel" inert={expanded}>
+    <header className="header container glass-panel" data-scrolled={scrolled}>
+      <div className="header-inner">
         <Logo />
-      </div>
-      <div className="header-inner glass-panel">
         <form
           className="header-search"
           onSubmit={(e) => {
