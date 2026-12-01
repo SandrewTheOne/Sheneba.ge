@@ -21,6 +21,7 @@
   --hero-action-height: 2.8125rem;
   --hero-action-gap: 14px;
   --glass-panel-radius: 18px;
+  --glass-panel-padding-inline: 13px;
   --header-height: 60px;
   --header-inset: 10px;
   --header-drop: 8px;
@@ -238,7 +239,7 @@ small {
   align-items: center;
   gap: clamp(12px, 1.15vw, 18px);
   height: 100%;
-  padding: 0 12px;
+  padding-inline: var(--glass-panel-padding-inline);
   position: relative;
 }
 .logo {
@@ -455,7 +456,7 @@ small {
 .quick-search-wrap {
   position: relative;
   margin-top: calc(-1 * var(--quick-search-overlap));
-  padding: 8px 13px;
+  padding: 8px var(--glass-panel-padding-inline);
   z-index: 2;
 }
 .quick-search {
@@ -2355,7 +2356,6 @@ small {
     --header-inset: 8px;
   }
   .header-inner {
-    padding: 0 12px;
     gap: 12px;
   }
   .header-actions {
@@ -2555,6 +2555,7 @@ small {
     --hero-primary-width: clamp(144px, 100vw - 174px, 208px);
     --hero-action-height: 3.125rem;
     --hero-action-gap: 10px;
+    --glass-panel-padding-inline: 7px;
   }
   .container {
     width: calc(100% - 32px);
@@ -2573,9 +2574,6 @@ small {
   }
   .header-brand strong {
     font-size: 20.25px;
-  }
-  .header-inner {
-    padding-inline: 7px;
   }
   .header .logo svg {
     width: 26px;

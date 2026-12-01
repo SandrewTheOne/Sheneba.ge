@@ -11,6 +11,7 @@ with sync_playwright() as p:
  header=page.get_by_role('banner')
  expect(header).to_be_visible()
  expect(header.locator('.logo')).to_have_text('Sheneba.ge')
+ expect(header.locator('nav a[href="/pricing"]')).to_have_count(0)
  header_top=header.bounding_box()['y']
  assert header_top > 0
  expect(header).to_have_attribute('data-scrolled','false')
@@ -28,6 +29,10 @@ with sync_playwright() as p:
   first, second=[button.bounding_box() for button in page.locator('.hero-actions .button').all()]
   brand=header.locator('.header-brand').bounding_box()
   navbar=header.locator('.header-inner').bounding_box()
+  insets=page.locator('.header-inner, .quick-search-wrap').evaluate_all(
+   'panels => panels.flatMap(e => [getComputedStyle(e).paddingInlineStart, getComputedStyle(e).paddingInlineEnd])'
+  )
+  assert len(set(insets))==1
   assert brand['width']==first['width']
   assert (brand['y'],brand['height'])==(navbar['y'],navbar['height'])
   assert navbar['x']-brand['x']-brand['width']==second['x']-first['x']-first['width']
