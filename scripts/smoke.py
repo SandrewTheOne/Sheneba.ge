@@ -30,6 +30,9 @@ with sync_playwright() as p:
   navbar=header.locator('.header-inner').bounding_box()
   assert brand['width']==first['width']
   assert (brand['y'],brand['height'])==(navbar['y'],navbar['height'])
+  assert navbar['x']-brand['x']-brand['width']==second['x']-first['x']-first['width']
+  radius=header.locator('.header-inner').evaluate('e => getComputedStyle(e).borderRadius')
+  assert page.locator('.hero-actions .button').evaluate_all('(buttons, radius) => buttons.every(e => getComputedStyle(e).borderRadius === radius)',radius)
   assert first['y']==second['y'] and first['x']+first['width']<second['x']
   gap=page.locator('.hero-actions').evaluate(
    "actions => document.querySelector('.quick-search-wrap').getBoundingClientRect().top - actions.getBoundingClientRect().bottom"
