@@ -281,22 +281,28 @@ small {
 }
 .header-search {
   display: none;
+  position: absolute;
+  top: calc(100% + 8px);
+  right: -1px;
   align-items: center;
   gap: 7px;
-  background: rgb(255 255 255 / 76%);
+  background: #f6fbf8;
   border: 1px solid #b9cec0;
   border-radius: 24px;
-  padding: 3px 4px 3px 11px;
-  height: 36px;
-  flex: 0 1 205px;
-  min-width: 128px;
+  padding: 3px 6px 3px 14px;
+  width: min(310px, calc(100vw - 32px));
+  height: 46px;
+  box-shadow: 0 8px 24px #163a2633;
   color: var(--green-dark);
   transition: background 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+.header-search[data-expanded="true"] {
+  display: flex;
 }
 .header-search:focus-within {
   background: #fafffb;
   border-color: #729c84;
-  box-shadow: 0 0 0 3px #39735528;
+  box-shadow: 0 0 0 3px #39735528, 0 8px 24px #163a2633;
 }
 .header-search input {
   border: none;
@@ -315,8 +321,8 @@ small {
 .header-search button {
   display: grid;
   place-items: center;
-  width: 27px;
-  height: 27px;
+  width: 32px;
+  height: 32px;
   padding: 0;
   flex-shrink: 0;
   border-radius: 50%;
@@ -325,34 +331,6 @@ small {
 .header-search button:hover {
   background: var(--green);
   color: white;
-}
-.header-actions .header-search-toggle {
-  display: none;
-}
-@media (min-width: 1280px), (min-width: 761px) and (max-width: 1080px) {
-  .header-search {
-    display: flex;
-  }
-}
-@media (max-width: 760px), (min-width: 1081px) and (max-width: 1279px) {
-  .header-actions .header-search-toggle {
-    display: inline-flex;
-  }
-  .header-search[data-expanded="true"] {
-    display: flex;
-    position: absolute;
-    top: calc(100% + 8px);
-    right: -1px;
-    width: min(310px, calc(100vw - 32px));
-    height: 46px;
-    padding-inline: 14px 6px;
-    background: #f6fbf8;
-    box-shadow: 0 8px 24px #163a2633;
-  }
-  .header-search[data-expanded="true"] button {
-    width: 32px;
-    height: 32px;
-  }
 }
 .nav {
   display: flex;
@@ -1398,12 +1376,8 @@ small {
   border-radius: 8px;
   cursor: pointer;
 }
-.check-row:hover {
-  background: #edf4ef;
-}
 .check-row:has(input:checked) {
   color: var(--green-dark);
-  background: #deeee4;
   font-weight: 650;
 }
 .check-row input[type="checkbox"] {
@@ -1418,6 +1392,15 @@ small {
   border-radius: 5px;
   background: #f7fbf8;
   cursor: pointer;
+}
+@media (hover: hover) {
+  .check-row:hover input[type="checkbox"] {
+    box-shadow: 0 0 0 3px #cce6d5;
+  }
+  .check-row:hover input[type="checkbox"]:not(:checked) {
+    border-color: var(--green);
+    background: #e8f6ed;
+  }
 }
 .check-row input:checked {
   border-color: var(--green);
