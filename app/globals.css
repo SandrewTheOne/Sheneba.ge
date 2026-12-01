@@ -268,7 +268,7 @@ small {
 .header-brand {
   justify-content: center;
   width: var(--hero-primary-width);
-  height: var(--hero-action-height);
+  height: 100%;
 }
 .header-search {
   display: none;

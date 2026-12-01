@@ -27,7 +27,9 @@ with sync_playwright() as p:
   assert header_bounds['width']==search_bounds['width']
   first, second=[button.bounding_box() for button in page.locator('.hero-actions .button').all()]
   brand=header.locator('.header-brand').bounding_box()
-  assert (brand['width'],brand['height'])==(first['width'],first['height'])
+  navbar=header.locator('.header-inner').bounding_box()
+  assert brand['width']==first['width']
+  assert (brand['y'],brand['height'])==(navbar['y'],navbar['height'])
   assert first['y']==second['y'] and first['x']+first['width']<second['x']
   gap=page.locator('.hero-actions').evaluate(
    "actions => document.querySelector('.quick-search-wrap').getBoundingClientRect().top - actions.getBoundingClientRect().bottom"
