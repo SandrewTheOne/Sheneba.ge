@@ -1,12 +1,11 @@
 "use client";
 import { projects } from "@/data/projects";
 import { useApp } from "@/components/provider";
-import { SectionHeading } from "@/components/home";
 export default function Page() {
   const { t, locale, openModal } = useApp();
   return (
     <main className="container page-content">
-      <SectionHeading title={t("projects")} />
+      <h1 className="page-title">{t("projects")}</h1>
       <div className="portfolio-grid projects-page">
         {projects.map((p) => (
           <button

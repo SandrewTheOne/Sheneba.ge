@@ -156,7 +156,6 @@ export function Footer() {
       <div className="container footer-main">
         <div>
           <Logo />
-          <p>{t("footerTagline")}</p>
           <div className="socials">
             {[Facebook, Instagram, Linkedin, Youtube].map((Icon, i) => (
               <button

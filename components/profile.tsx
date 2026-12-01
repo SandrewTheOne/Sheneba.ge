@@ -221,7 +221,6 @@ export function Profile({
                       <strong>{project.name[locale]}</strong>
                       <ArrowUpRight size={15} />
                     </span>
-                    <small>{cat.name[locale]}</small>
                   </button>
                 ))}
               </div>
@@ -236,7 +235,6 @@ export function Profile({
                       size={28}
                     />
                     <h3>{s.name[locale]}</h3>
-                    <p>{t("serviceDescription")}</p>
                     <strong>
                       ${s.price}/{s.unit[locale]} <small>{t("from")}</small>
                     </strong>
@@ -404,11 +402,6 @@ export function Profile({
           <div className="location-card">
             <h2>{t(company ? "office" : "ourLocation")}</h2>
             <MapPanel locationId={p.location} />
-          </div>
-          <div className="profile-quote">
-            <blockquote>{t("quote")}</blockquote>
-            <p>{p.name[locale]}</p>
-            <img src="/images/garden.png" alt="" />
           </div>
         </aside>
       </div>

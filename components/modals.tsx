@@ -185,7 +185,6 @@ function Modal({ onClose }: { onClose: () => void }) {
         </div>
       ) : modal.type === "login" || modal.type === "register" ? (
         <form onSubmit={submit} className="modal-form">
-          <p>{t("authTitle")}</p>
           <p className="notice">{t("authNotice")}</p>
           {modal.type === "register" && (
             <label>
