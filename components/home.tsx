@@ -171,11 +171,9 @@ export function Pricing({ standalone = false }: { standalone?: boolean }) {
       id="pricing"
     >
       <div className="pricing-intro">
-        <span className="eyebrow">SHENEBA.GE</span>
-        <h2>{t("growTitle")}</h2>
-        <p>{t("growText")}</p>
+        {standalone ? <h1>{t("pricing")}</h1> : <h2>{t("growTitle")}</h2>}
         <Link href={standalone ? "/search" : "/pricing"}>
-          {t("learnMore")} <ArrowRight size={16} />
+          {t(standalone ? "findProfessional" : "learnMore")} <ArrowRight size={16} />
         </Link>
       </div>
       {plans.map((p, i) => (
@@ -184,10 +182,10 @@ export function Pricing({ standalone = false }: { standalone?: boolean }) {
           className={`price-card ${i === 1 ? "popular-plan" : ""}`}
         >
           {i === 1 && <span className="popular-badge">{t("popular")}</span>}
-          <span className="plan-name">{p.name}</span>
+          <span className="plan-name">{i === 0 ? t("free") : p.name}</span>
           <h3>
-            {i === 0 ? t("free") : p.price}
-            <small>{i === 0 ? "0₾" : ` / ${t("month")}`}</small>
+            {p.price}
+            {i !== 0 && <small> / {t("month")}</small>}
           </h3>
           <ul>
             {p.features.map((f) => (
@@ -321,10 +319,7 @@ export function Home() {
                 <span className="step-icon">
                   <Icon size={27} strokeWidth={1.5} />
                 </span>
-                <div>
-                  <h3>{t(`step${i + 1}`)}</h3>
-                  <p>{t(`stepDesc${i + 1}`)}</p>
-                </div>
+                <h3>{t(`step${i + 1}`)}</h3>
               </div>
             ))}
           </div>

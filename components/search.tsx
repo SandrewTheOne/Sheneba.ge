@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useSearchParams, useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   X,
   SlidersHorizontal,
@@ -9,6 +9,7 @@ import {
   List,
   ChevronLeft,
   ChevronRight,
+  ChevronDown,
   Users,
   ArrowRight,
 } from "lucide-react";
@@ -29,6 +30,7 @@ export function SearchPage() {
   const location = params.get("location") || "";
   const q = params.get("q") || "";
   const budget = params.get("budget")?.split("-").map(Number);
+  const hasPriceFilter = !!budget || params.has("min") || params.has("max");
   const min = Math.max(0, Number(params.get("min") || budget?.[0] || 0));
   const max = Math.max(min, Number(params.get("max") || budget?.[1] || 100));
   const rating = Number(params.get("rating") || 0);
@@ -107,8 +109,7 @@ export function SearchPage() {
           {t("clearFilters")}
         </Link>
       </div>
-      <details open className="filter-section">
-        <summary>{t("profession")}</summary>
+      <FilterSection title={t("profession")} defaultOpen>
         {categories.map((c) => (
           <label className="check-row" key={c.id}>
             <input
@@ -122,9 +123,8 @@ export function SearchPage() {
             </small>
           </label>
         ))}
-      </details>
-      <details open className="filter-section">
-        <summary>{t("projectType")}</summary>
+      </FilterSection>
+      <FilterSection title={t("projectType")} defaultOpen={types.length > 0}>
         {projectTypes.map((p) => (
           <label className="check-row" key={p.id}>
             <input
@@ -135,9 +135,8 @@ export function SearchPage() {
             <span>{p.name[locale]}</span>
           </label>
         ))}
-      </details>
-      <details open className="filter-section">
-        <summary>{t("location")}</summary>
+      </FilterSection>
+      <FilterSection title={t("location")} defaultOpen={!!location}>
         <label
           className="sr-only"
           htmlFor={drawer ? "mobile-location" : "filter-location"}
@@ -156,9 +155,8 @@ export function SearchPage() {
             </option>
           ))}
         </select>
-      </details>
-      <details open className="filter-section">
-        <summary>{t("price")}</summary>
+      </FilterSection>
+      <FilterSection title={t("price")} defaultOpen={hasPriceFilter}>
         <label className="range-label">
           {t("max")}: ${max}
           <input
@@ -180,7 +178,6 @@ export function SearchPage() {
               onChange={(e) => update({ min: e.target.value, budget: "" })}
             />
           </label>
-          <span>–</span>
           <label>
             {t("max")}
             <input
@@ -192,9 +189,8 @@ export function SearchPage() {
             />
           </label>
         </div>
-      </details>
-      <details open className="filter-section">
-        <summary>{t("rating")}</summary>
+      </FilterSection>
+      <FilterSection title={t("rating")} defaultOpen={rating > 0}>
         {[4, 3, 2].map((r) => (
           <label className="check-row" key={r}>
             <input
@@ -207,7 +203,7 @@ export function SearchPage() {
             </span>
           </label>
         ))}
-      </details>
+      </FilterSection>
     </>
   );
   const pills = [
@@ -232,7 +228,7 @@ export function SearchPage() {
           },
         ]
       : []),
-    ...(budget || params.has("min") || params.has("max")
+    ...(hasPriceFilter
       ? [{ key: "budget", value: "", label: `$${min}–${max}/m²` }]
       : []),
     ...(rating ? [{ key: "rating", value: "", label: `${rating}+ ★` }] : []),
@@ -251,10 +247,7 @@ export function SearchPage() {
         <span>{t("results")}</span>
       </div>
       <div className="results-heading">
-        <div>
-          <h1>{t("found", { count: filtered.length })}</h1>
-          <p>{t("resultsText")}</p>
-        </div>
+        <h1>{t("found", { count: filtered.length })}</h1>
         <button
           className="button outline mobile-filter-trigger"
           onClick={() => setDrawer(true)}
@@ -288,6 +281,7 @@ export function SearchPage() {
           <div className="category-tabs">
             <button
               className={!selectedCats.length ? "active" : ""}
+              aria-pressed={!selectedCats.length}
               onClick={() => update({ category: "" })}
             >
               {t("allResults")} (
@@ -301,6 +295,7 @@ export function SearchPage() {
                     ? "active"
                     : ""
                 }
+                aria-pressed={selectedCats.length === 1 && selectedCats[0] === c.id}
                 onClick={() => update({ category: c.id })}
               >
                 <CategoryIcon id={c.id} size={16} />
@@ -403,12 +398,11 @@ export function SearchPage() {
               <Users size={29} />
             </span>
             <h3>{t("recommendTitle")}</h3>
-            <p>{t("recommendText")}</p>
             <button
               className="button outline"
               onClick={() => openModal({ type: "project" })}
             >
-              {t("contactUs")}
+              {t("postProject")}
               <ArrowRight size={14} />
             </button>
           </div>
@@ -440,6 +434,26 @@ export function SearchPage() {
         </dialog>
       )}
     </main>
+  );
+}
+function FilterSection({
+  title,
+  defaultOpen = false,
+  children,
+}: {
+  title: string;
+  defaultOpen?: boolean;
+  children: ReactNode;
+}) {
+  const [initiallyOpen] = useState(defaultOpen);
+  return (
+    <details open={initiallyOpen} className="filter-section">
+      <summary>
+        {title}
+        <ChevronDown size={16} aria-hidden="true" />
+      </summary>
+      <div className="filter-options">{children}</div>
+    </details>
   );
 }
 function SearchEmpty() {
