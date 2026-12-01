@@ -10,6 +10,7 @@ import {
   ChevronLeft,
   ChevronRight,
   ChevronDown,
+  RotateCcw,
   Users,
   ArrowRight,
 } from "lucide-react";
@@ -29,6 +30,7 @@ export function SearchPage() {
   const types = (params.get("type") || "").split(",").filter(Boolean);
   const location = params.get("location") || "";
   const q = params.get("q") || "";
+  const searchTerm = q.trim().toLowerCase();
   const budget = params.get("budget")?.split("-").map(Number);
   const hasPriceFilter = !!budget || params.has("min") || params.has("max");
   const min = Math.max(0, Number(params.get("min") || budget?.[0] || 0));
@@ -54,6 +56,7 @@ export function SearchPage() {
     });
   function matches(p: Professional, ignoreCategory = false) {
     const loc = locations.find((l) => l.id === p.location)!;
+    const category = categories.find((c) => c.id === p.category)!;
     return (
       (ignoreCategory ||
         !selectedCats.length ||
@@ -66,12 +69,15 @@ export function SearchPage() {
       p.priceFrom <= max &&
       p.rating >= rating &&
       (!onlyFavorites || favorites.includes(p.id)) &&
-      (!q ||
+      (!searchTerm ||
         [
           p.name.ka,
           p.name.en,
-          categories.find((c) => c.id === p.category)?.name[locale] || "",
-        ].some((v) => v.toLowerCase().includes(q.toLowerCase())))
+          category.name.ka,
+          category.name.en,
+          category.profession.ka,
+          category.profession.en,
+        ].some((v) => v.toLowerCase().includes(searchTerm)))
     );
   }
   const filtered = professionals
@@ -104,9 +110,20 @@ export function SearchPage() {
   const filterUI = (
     <>
       <div className="filter-heading">
-        <h2>{t("filters")}</h2>
-        <Link href="/search" onClick={() => setDrawer(false)}>
-          {t("clearFilters")}
+        <h2>
+          <span className="filter-heading-icon">
+            <SlidersHorizontal size={15} aria-hidden="true" />
+          </span>
+          {t("filters")}
+        </h2>
+        <Link
+          href="/search"
+          aria-label={t("clearFilters")}
+          title={t("clearFilters")}
+          onClick={() => setDrawer(false)}
+        >
+          <RotateCcw size={14} aria-hidden="true" />
+          <span>{t("clearFilters")}</span>
         </Link>
       </div>
       <FilterSection title={t("profession")} defaultOpen>
@@ -143,18 +160,21 @@ export function SearchPage() {
         >
           {t("location")}
         </label>
-        <select
-          id={drawer ? "mobile-location" : "filter-location"}
-          value={locations.some((l) => l.id === location) ? location : ""}
-          onChange={(e) => update({ location: e.target.value })}
-        >
-          <option value="">{t("any")}</option>
-          {locations.map((l) => (
-            <option key={l.id} value={l.id}>
-              {l.name[locale]}
-            </option>
-          ))}
-        </select>
+        <div className="search-select">
+          <select
+            id={drawer ? "mobile-location" : "filter-location"}
+            value={locations.some((l) => l.id === location) ? location : ""}
+            onChange={(e) => update({ location: e.target.value })}
+          >
+            <option value="">{t("any")}</option>
+            {locations.map((l) => (
+              <option key={l.id} value={l.id}>
+                {l.name[locale]}
+              </option>
+            ))}
+          </select>
+          <ChevronDown size={15} aria-hidden="true" />
+        </div>
       </FilterSection>
       <FilterSection title={t("price")} defaultOpen={hasPriceFilter}>
         <label className="range-label">
@@ -278,70 +298,68 @@ export function SearchPage() {
       <div className="search-layout">
         <aside className="filter-sidebar">{!drawer && filterUI}</aside>
         <section className="results-main" aria-live="polite">
-          <div className="category-tabs">
-            <button
-              className={!selectedCats.length ? "active" : ""}
-              aria-pressed={!selectedCats.length}
-              onClick={() => update({ category: "" })}
-            >
-              {t("allResults")} (
-              {professionals.filter((p) => matches(p, true)).length})
-            </button>
-            {categories.slice(0, 6).map((c) => (
+          <div className="results-controls glass-panel">
+            <div className="category-tabs">
               <button
-                key={c.id}
-                className={
-                  selectedCats.length === 1 && selectedCats[0] === c.id
-                    ? "active"
-                    : ""
-                }
-                aria-pressed={selectedCats.length === 1 && selectedCats[0] === c.id}
-                onClick={() => update({ category: c.id })}
+                aria-pressed={!selectedCats.length}
+                onClick={() => update({ category: "" })}
               >
-                <CategoryIcon id={c.id} size={16} />
-                {c.profession[locale]} (
-                {
-                  professionals.filter(
-                    (p) => p.category === c.id && matches(p, true),
-                  ).length
-                }
-                )
+                {t("allResults")}
+                <span>{professionals.filter((p) => matches(p, true)).length}</span>
               </button>
-            ))}
-          </div>
-          <div className="results-toolbar">
-            <span>
-              {t("page")} {page} / {totalPages}
-            </span>
-            <div>
-              <label>
-                {t("sort")}
-                <select
-                  value={sort}
-                  onChange={(e) => update({ sort: e.target.value })}
-                >
-                  <option value="rating">{t("byRating")}</option>
-                  <option value="price">{t("byPrice")}</option>
-                  <option value="experience">{t("byExperience")}</option>
-                </select>
-              </label>
-              <div className="view-toggle">
+              {categories.slice(0, 6).map((c) => (
                 <button
-                  className={!list ? "active" : ""}
-                  aria-label={t("grid")}
-                  aria-pressed={!list}
-                  onClick={() => update({ view: "" })}
+                  key={c.id}
+                  aria-pressed={
+                    selectedCats.length === 1 && selectedCats[0] === c.id
+                  }
+                  onClick={() => update({ category: c.id })}
                 >
-                  <LayoutGrid size={19} />
+                  <CategoryIcon id={c.id} size={16} />
+                  {c.profession[locale]}
+                  <span>
+                    {professionals.filter(
+                      (p) => p.category === c.id && matches(p, true),
+                    ).length}
+                  </span>
                 </button>
-                <button
-                  className={list ? "active" : ""}
-                  aria-label={t("list")}
-                  aria-pressed={list}
-                  onClick={() => update({ view: "list" })}
-                >
-                  <List size={19} />
-                </button>
+              ))}
+            </div>
+            <div className="results-toolbar">
+              <span>
+                {t("page")} {page} / {totalPages}
+              </span>
+              <div>
+                <label>
+                  <span>{t("sort")}</span>
+                  <span className="search-select">
+                    <select
+                      value={sort}
+                      onChange={(e) => update({ sort: e.target.value })}
+                    >
+                      <option value="rating">{t("byRating")}</option>
+                      <option value="price">{t("byPrice")}</option>
+                      <option value="experience">{t("byExperience")}</option>
+                    </select>
+                    <ChevronDown size={15} aria-hidden="true" />
+                  </span>
+                </label>
+                <div className="view-toggle">
+                  <button
+                    aria-label={t("grid")}
+                    aria-pressed={!list}
+                    onClick={() => update({ view: "" })}
+                  >
+                    <LayoutGrid size={18} />
+                  </button>
+                  <button
+                    aria-label={t("list")}
+                    aria-pressed={list}
+                    onClick={() => update({ view: "list" })}
+                  >
+                    <List size={18} />
+                  </button>
+                </div>
               </div>
             </div>
           </div>
