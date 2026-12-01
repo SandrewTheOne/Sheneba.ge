@@ -16,14 +16,14 @@ import {
   Youtube,
 } from "lucide-react";
 import { useApp } from "./provider";
-export function Logo() {
-  const {t} = useApp();
+export function Logo({ inHeader = false }: { inHeader?: boolean }) {
+  const { t } = useApp();
   return (
-    <Link href="/" className="logo">
+    <Link href="/" className={inHeader ? "logo header-brand glass-panel" : "logo"}>
       <House size={35} strokeWidth={1.7} />
       <span>
         <strong>Sheneba.ge</strong>
-        <small>{t("brandTagline")}</small>
+        {!inHeader && <small>{t("brandTagline")}</small>}
       </span>
     </Link>
   );
@@ -54,9 +54,9 @@ export function Header() {
     ["pricing", "/pricing"],
   ];
   return (
-    <header className="header container glass-panel" data-scrolled={scrolled}>
-      <div className="header-inner">
-        <Logo />
+    <header className="header container" data-scrolled={scrolled}>
+      <Logo inHeader />
+      <div className="header-inner glass-panel">
         <form
           className="header-search"
           onSubmit={(e) => {

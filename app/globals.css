@@ -17,6 +17,8 @@
   font-display: swap;
 }
 :root {
+  --hero-primary-width: 15.25rem;
+  --hero-action-height: 2.8125rem;
   --header-height: 60px;
   --header-inset: 10px;
   --header-drop: 8px;
@@ -210,7 +212,10 @@ small {
   }
 }
 .header {
-  --glass-background: rgb(242 250 245 / 51%);
+  --header-island-gap: 8px;
+  display: flex;
+  align-items: center;
+  gap: var(--header-island-gap);
   position: sticky;
   top: var(--header-inset);
   z-index: 30;
@@ -222,8 +227,13 @@ small {
 .header[data-scrolled="true"] {
   transform: translateY(var(--header-drop));
 }
+.header .glass-panel {
+  --glass-background: rgb(242 250 245 / 51%);
+}
 .header-inner {
   display: flex;
+  flex: 1;
+  min-width: 0;
   align-items: center;
   gap: clamp(12px, 1.15vw, 18px);
   height: 100%;
@@ -255,11 +265,10 @@ small {
   width: 30px;
   height: 30px;
 }
-.header .logo small {
-  margin-top: 2px;
-  font-size: 9px;
-  letter-spacing: 0;
-  color: inherit;
+.header-brand {
+  justify-content: center;
+  width: var(--hero-primary-width);
+  height: var(--hero-action-height);
 }
 .header-search {
   display: none;
@@ -424,13 +433,14 @@ small {
 }
 .hero-actions .button {
   font-size: 13px;
-  min-height: 43px;
-  padding: 11px 25px;
+  min-height: var(--hero-action-height);
+  padding: 10px 24px;
 }
 .hero-actions .button svg {
   flex-shrink: 0;
 }
 .hero-actions .button:first-child {
+  flex: 0 0 var(--hero-primary-width);
   border-color: #86aa96;
   background: #245b49e8;
 }
@@ -2356,7 +2366,8 @@ small {
     display: flex;
     position: absolute;
     top: calc(100% + 6px);
-    inset-inline: -1px;
+    inset-inline-start: calc(-1 * (var(--hero-primary-width) + var(--header-island-gap) + 1px));
+    inset-inline-end: -1px;
     background: #f6faf7;
     flex-direction: column;
     align-items: stretch;
@@ -2532,6 +2543,10 @@ small {
   }
 }
 @media (max-width: 760px) {
+  :root {
+    --hero-primary-width: clamp(144px, 100vw - 174px, 208px);
+    --hero-action-height: 3.125rem;
+  }
   .container {
     width: calc(100% - 32px);
   }
@@ -2544,8 +2559,8 @@ small {
   .logo small {
     font-size: 6px;
   }
-  .header .logo small {
-    display: none;
+  .header {
+    --header-island-gap: 6px;
   }
   .header .logo strong {
     font-size: 18px;
@@ -2583,8 +2598,8 @@ small {
   .hero-actions .button {
     min-width: 0;
     font-size: 11px;
-    min-height: 42px;
-    padding: 10px 16px;
+    line-height: 1.35;
+    padding: 8px 12px;
     text-align: center;
     white-space: normal;
   }
@@ -3229,7 +3244,6 @@ small {
   }
   .hero-actions .button {
     font-size: 10px;
-    padding: 10px 12px;
   }
   .stat-card {
     padding: 11px 8px;
