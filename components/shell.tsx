@@ -87,14 +87,10 @@ export function Header() {
           data-expanded={searchOpen}
           action="/search"
           onKeyDown={(e) => {
-            if (
-              e.key === "Escape" &&
-              searchOpen &&
-              searchToggle.current?.getClientRects().length
-            ) {
+            if (e.key === "Escape") {
               e.preventDefault();
               setSearchOpen(false);
-              searchToggle.current.focus();
+              searchToggle.current?.focus();
             }
           }}
           onSubmit={(e) => {
