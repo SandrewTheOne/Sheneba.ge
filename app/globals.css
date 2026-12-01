@@ -440,7 +440,7 @@ small {
   font-size: 13px;
   min-height: var(--hero-action-height);
   padding: 10px 24px;
-  border-radius: var(--glass-panel-radius);
+  border-radius: calc(var(--glass-panel-radius) * 0.85);
 }
 .hero-actions .button svg {
   flex-shrink: 0;
