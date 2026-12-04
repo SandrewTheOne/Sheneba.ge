@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   House,
   Search,
@@ -33,10 +33,6 @@ export function Header() {
   const path = usePathname();
   const router = useRouter();
   const [menu, setMenu] = useState(false);
-  const [searchOpen, setSearchOpen] = useState(false);
-  const searchForm = useRef<HTMLFormElement>(null);
-  const searchInput = useRef<HTMLInputElement>(null);
-  const searchToggle = useRef<HTMLButtonElement>(null);
   const [q, setQ] = useState("");
   const [scrolled, setScrolled] = useState(false);
 
@@ -49,25 +45,6 @@ export function Header() {
     window.addEventListener("scroll", updateHeader, { passive: true });
     return () => window.removeEventListener("scroll", updateHeader);
   }, []);
-
-  useEffect(() => {
-    if (!searchOpen) return;
-    searchInput.current?.focus();
-
-    function closeOnOutsidePress(event: PointerEvent) {
-      if (
-        event.target instanceof Node &&
-        !searchForm.current?.contains(event.target) &&
-        !searchToggle.current?.contains(event.target)
-      ) {
-        setSearchOpen(false);
-      }
-    }
-
-    document.addEventListener("pointerdown", closeOnOutsidePress);
-    return () =>
-      document.removeEventListener("pointerdown", closeOnOutsidePress);
-  }, [searchOpen]);
 
   const nav = [
     ["home", "/"],
@@ -82,21 +59,11 @@ export function Header() {
         <form
           id="header-search"
           role="search"
-          ref={searchForm}
           className="header-search"
-          data-expanded={searchOpen}
           action="/search"
-          onKeyDown={(e) => {
-            if (e.key === "Escape") {
-              e.preventDefault();
-              setSearchOpen(false);
-              searchToggle.current?.focus();
-            }
-          }}
           onSubmit={(e) => {
             e.preventDefault();
             const query = q.trim();
-            setSearchOpen(false);
             setMenu(false);
             router.push(
               query ? `/search?q=${encodeURIComponent(query)}` : "/search",
@@ -105,7 +72,6 @@ export function Header() {
         >
           <Search size={16} aria-hidden="true" />
           <input
-            ref={searchInput}
             type="search"
             name="q"
             aria-label={t("search")}
@@ -154,20 +120,6 @@ export function Header() {
           </div>
         </nav>
         <div className="header-actions">
-          <button
-            ref={searchToggle}
-            type="button"
-            className="icon-button header-search-toggle"
-            aria-label={t("search")}
-            aria-controls="header-search"
-            aria-expanded={searchOpen}
-            onClick={() => {
-              setMenu(false);
-              setSearchOpen(!searchOpen);
-            }}
-          >
-            {searchOpen ? <X size={18} /> : <Search size={18} />}
-          </button>
           <Link
             className="icon-button favorite-nav"
             href="/search?favorites=1"
@@ -192,10 +144,7 @@ export function Header() {
             aria-label={t("menu")}
             aria-controls="site-navigation"
             aria-expanded={menu}
-            onClick={() => {
-              setSearchOpen(false);
-              setMenu(!menu);
-            }}
+            onClick={() => setMenu(!menu)}
           >
             {menu ? <X size={19} /> : <Menu size={19} />}
           </button>
