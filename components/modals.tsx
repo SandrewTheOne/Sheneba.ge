@@ -4,6 +4,7 @@ import { X, Star, Send, CheckCircle2, MessageCircle } from "lucide-react";
 import { useApp } from "./provider";
 import { professionals } from "@/data/professionals";
 import { categories, projectTypes, locations } from "@/data/categories";
+import { AccountPanel, AuthForm } from "./auth-form";
 export function Modals() {
   const { modal, closeModal, t, locale } = useApp();
   return modal ? (
@@ -35,6 +36,9 @@ function Modal({ onClose }: { onClose: () => void }) {
   const titles: Record<string, string> = {
     login: t("login"),
     register: t("register"),
+    forgotPassword: t("forgotPassword"),
+    resendConfirmation: t("resendConfirmation"),
+    account: t("account"),
     project: t("projectTitle"),
     chat: p?.name[locale] || t("chat"),
     review: t("leaveReview"),
@@ -48,8 +52,7 @@ function Modal({ onClose }: { onClose: () => void }) {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
     setError("");
-    // TODO: Replace local demo adapters with backend auth, project and review APIs.
-    // TODO: Connect plan selection to a payment provider after backend authentication.
+    // TODO: Replace the demo project and review adapters with backend APIs.
     if (modal?.type === "project") {
       try {
         const existing = JSON.parse(
@@ -174,55 +177,18 @@ function Modal({ onClose }: { onClose: () => void }) {
             {t(
               modal.type === "project"
                 ? "projectSuccess"
-                : modal.type === "review"
-                  ? "reviewSuccess"
-                  : "authSuccess",
+                : "reviewSuccess",
             )}
           </h3>
           <button className="button" onClick={onClose}>
             {t("close")}
           </button>
         </div>
-      ) : modal.type === "login" || modal.type === "register" ? (
-        <form onSubmit={submit} className="modal-form">
-          <p className="notice">{t("authNotice")}</p>
-          {modal.type === "register" && (
-            <label>
-              {t("reviewer")}
-              <input name="name" required autoComplete="name" />
-            </label>
-          )}
-          <label>
-            {t("email")}
-            <input name="email" type="email" required autoComplete="email" />
-          </label>
-          <label>
-            {t("password")}
-            <input
-              name="password"
-              type="password"
-              required
-              minLength={6}
-              autoComplete={
-                modal.type === "login" ? "current-password" : "new-password"
-              }
-            />
-          </label>
-          <button className="button">{t("continue")}</button>
-          <p className="switch-auth">
-            {t(modal.type === "login" ? "noAccount" : "haveAccount")}{" "}
-            <button
-              type="button"
-              onClick={() =>
-                openModal({
-                  type: modal.type === "login" ? "register" : "login",
-                })
-              }
-            >
-              {t(modal.type === "login" ? "register" : "login")}
-            </button>
-          </p>
-        </form>
+      ) : modal.type === "account" ? (
+        <AccountPanel />
+      ) : modal.type === "login" || modal.type === "register" ||
+          modal.type === "forgotPassword" || modal.type === "resendConfirmation" ? (
+        <AuthForm mode={modal.type} />
       ) : modal.type === "project" ? (
         <form className="modal-form" onSubmit={submit}>
           <p className="notice">{t("demo")}</p>

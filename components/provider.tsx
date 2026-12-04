@@ -9,10 +9,14 @@ import {
 import ka from "@/locales/ka.json";
 import en from "@/locales/en.json";
 import type { Locale } from "@/data/categories";
+import type { Account } from "@/lib/auth";
 export type ModalState = {
   type:
     | "login"
     | "register"
+    | "forgotPassword"
+    | "resendConfirmation"
+    | "account"
     | "project"
     | "chat"
     | "review"
@@ -35,12 +39,31 @@ type Context = {
   modal: ModalState | null;
   openModal: (m: ModalState) => void;
   closeModal: () => void;
+  account: Account | null;
+  authAvailable: boolean | null;
+  setAccount: (account: Account | null) => void;
 };
 const AppContext = createContext<Context | null>(null);
 export function Provider({ children }: { children: ReactNode }) {
   const [locale, setLocaleState] = useState<Locale>("ka");
   const [favorites, setFavorites] = useState<string[]>([]);
   const [modal, setModal] = useState<ModalState | null>(null);
+  const [account, setAccount] = useState<Account | null | undefined>(undefined);
+  const [authAvailable, setAuthAvailable] = useState<boolean | null>(null);
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch("/auth/session", { cache: "no-store", signal: controller.signal })
+      .then((response) => {
+        if (!response.ok) throw new Error("Session unavailable");
+        return response.json() as Promise<{ account: Account | null; available: boolean }>;
+      })
+      .then((session) => {
+        setAccount((current) => current === undefined ? session.account : current);
+        setAuthAvailable(session.available);
+      })
+      .catch(() => {});
+    return () => controller.abort();
+  }, []);
   useEffect(() => {
     try {
       const l = localStorage.getItem("sheneba-locale");
@@ -82,6 +105,9 @@ export function Provider({ children }: { children: ReactNode }) {
         modal,
         openModal: setModal,
         closeModal: () => setModal(null),
+        account: account ?? null,
+        authAvailable,
+        setAccount,
       }}
     >
       {children}

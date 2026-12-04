@@ -39,10 +39,8 @@ with sync_playwright() as p:
  expect(page.get_by_text('Selected plan: PRO. Payments are not enabled in this demo.')).to_be_visible()
  page.keyboard.press('Escape')
  page.get_by_role('button',name='Log in',exact=True).click()
- page.get_by_role('dialog').get_by_label('Email').fill('demo@example.com')
- page.get_by_label('Password',exact=True).fill('demo-pass')
- page.get_by_role('button',name='Continue',exact=True).click()
- expect(page.get_by_text('Demo form completed. No real account was created.')).to_be_visible()
+ expect(page.get_by_role('dialog').get_by_label('Email')).to_be_visible()
+ expect(page.get_by_role('dialog').get_by_label('Password',exact=True)).to_be_visible()
  page.keyboard.press('Escape')
  for url in ['/','/search','/professional/nino','/company/malxazzi','/projects','/pricing']:
   page.goto('http://127.0.0.1:3000'+url,wait_until='networkidle')
@@ -60,4 +58,4 @@ with sync_playwright() as p:
  assert not errors,errors
  assert not bad_images,bad_images
  b.close()
-print('PASS: budget/location/type filters, sort, pagination, list view, empty state, company team/partners, unique portfolio assets, certificates, vCard, plans, login demo, all routes, image loading, 320/768/1440 layouts and 404')
+print('PASS: budget/location/type filters, sort, pagination, list view, empty state, company team/partners, unique portfolio assets, certificates, vCard, plans, login form, all routes, image loading, 320/768/1440 layouts and 404')
