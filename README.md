@@ -30,6 +30,8 @@ Stop the dev server before running a production build. Both use `.next`. The mar
 
 Supabase Auth stores the email and full name on the account and manages passwords, verification, and recovery. The app keeps the session in HTTP-only cookies. Account setup uses Supabase Auth's managed schema and requires no app database migration.
 
+If the Cloud environment routes external requests through a proxy, run `NODE_USE_ENV_PROXY=1 npm run dev -- --port 3000` with Node 24 so the server can connect to the hosted project.
+
 ## Pages and interactions
 
 - `/`: hero search with URL parameters, service categories, featured professionals, projects, plans and testimonials.
