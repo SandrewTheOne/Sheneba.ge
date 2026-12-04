@@ -9,7 +9,6 @@ import {
   Globe,
   Menu,
   X,
-  ArrowRight,
   Instagram,
   Facebook,
   Linkedin,
@@ -69,7 +68,9 @@ export function Header() {
             );
           }}
         >
-          <Search size={16} aria-hidden="true" />
+          <button type="submit" aria-label={t("search")}>
+            <Search size={16} aria-hidden="true" />
+          </button>
           <input
             type="search"
             name="q"
@@ -78,9 +79,6 @@ export function Header() {
             value={q}
             onChange={(e) => setQ(e.target.value)}
           />
-          <button type="submit" aria-label={t("search")}>
-            <ArrowRight size={16} aria-hidden="true" />
-          </button>
         </form>
         <nav
           id="site-navigation"
