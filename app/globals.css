@@ -286,12 +286,12 @@ small {
   flex: 0 1 208px;
   min-width: 126px;
   align-items: center;
-  gap: 7px;
+  gap: 4px;
   height: 36px;
   background: rgb(255 255 255 / 70%);
   border: 1px solid #b9cec0;
   border-radius: 13px;
-  padding: 3px 4px 3px 10px;
+  padding: 3px 10px 3px 4px;
   color: var(--green-dark);
   transition: background 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
 }
@@ -312,9 +312,6 @@ small {
 .header-search input::placeholder {
   color: #4c6559;
 }
-.header-search svg {
-  flex-shrink: 0;
-}
 .header-search button {
   display: grid;
   place-items: center;
@@ -323,11 +320,9 @@ small {
   padding: 0;
   flex-shrink: 0;
   border-radius: 8px;
-  background: #dcece1;
 }
 .header-search button:hover {
-  background: var(--green);
-  color: white;
+  background: #dcece1;
 }
 .nav {
   display: flex;
