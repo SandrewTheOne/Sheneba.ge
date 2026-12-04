@@ -374,6 +374,15 @@ small {
   min-height: 34px;
   padding: 5px 12px;
 }
+@media (min-width: 1081px) and (max-width: 1279px) {
+  .header-inner,
+  .nav {
+    gap: 12px;
+  }
+  .nav-account .button {
+    padding-inline: 8px;
+  }
+}
 .header-actions .icon-button {
   border-color: #d0dfd5;
   background: rgb(255 255 255 / 65%);
@@ -2524,12 +2533,10 @@ main.empty-state {
     --header-row-height: 56px;
     --header-inset: 8px;
   }
-}
-@media (max-width: 1279px) {
   .header-inner {
     gap: 12px;
   }
-  .header-search {
+  .header-actions {
     margin-inline-start: auto;
   }
   .mobile-menu {
@@ -3466,15 +3473,11 @@ main.empty-state {
   :root {
     --header-search-space: 45px;
   }
-  .header-actions {
-    margin-inline-start: auto;
-  }
   .header-search {
     position: absolute;
     top: calc(100% + 6px);
     inset-inline-start: calc(-1 * (var(--hero-primary-width) + var(--hero-action-gap) + 1px));
     inset-inline-end: -1px;
-    margin-inline-start: 0;
     height: 38px;
     background: #f0f7f2;
     box-shadow: 0 4px 14px #163a2619;

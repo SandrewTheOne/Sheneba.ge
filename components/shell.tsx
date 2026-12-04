@@ -50,7 +50,6 @@ export function Header() {
     ["home", "/"],
     ["professionals", "/search"],
     ["projects", "/#projects"],
-    ["services", "/#services"],
   ];
   return (
     <header className="header container" data-scrolled={scrolled}>
