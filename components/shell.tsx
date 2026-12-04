@@ -56,6 +56,33 @@ export function Header() {
     <header className="header container" data-scrolled={scrolled}>
       <Logo inHeader />
       <div className="header-inner glass-panel">
+        <form
+          id="header-search"
+          role="search"
+          className="header-search"
+          action="/search"
+          onSubmit={(e) => {
+            e.preventDefault();
+            const query = q.trim();
+            setMenu(false);
+            router.push(
+              query ? `/search?q=${encodeURIComponent(query)}` : "/search",
+            );
+          }}
+        >
+          <Search size={16} aria-hidden="true" />
+          <input
+            type="search"
+            name="q"
+            aria-label={t("search")}
+            placeholder={t("searchPlaceholder")}
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+          />
+          <button type="submit" aria-label={t("search")}>
+            <ArrowRight size={16} aria-hidden="true" />
+          </button>
+        </form>
         <nav
           id="site-navigation"
           aria-label={t("menu")}
@@ -92,33 +119,6 @@ export function Header() {
             ))}
           </div>
         </nav>
-        <form
-          id="header-search"
-          role="search"
-          className="header-search"
-          action="/search"
-          onSubmit={(e) => {
-            e.preventDefault();
-            const query = q.trim();
-            setMenu(false);
-            router.push(
-              query ? `/search?q=${encodeURIComponent(query)}` : "/search",
-            );
-          }}
-        >
-          <Search size={16} aria-hidden="true" />
-          <input
-            type="search"
-            name="q"
-            aria-label={t("search")}
-            placeholder={t("searchPlaceholder")}
-            value={q}
-            onChange={(e) => setQ(e.target.value)}
-          />
-          <button type="submit" aria-label={t("search")}>
-            <ArrowRight size={16} aria-hidden="true" />
-          </button>
-        </form>
         <div className="header-actions">
           <Link
             className="icon-button favorite-nav"
