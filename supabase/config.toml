@@ -1,0 +1,19 @@
+project_id = "sheneba-ge"
+
+[auth]
+site_url = "http://localhost:3000"
+additional_redirect_urls = ["http://localhost:3000/auth/callback", "http://localhost:3000/auth/callback?flow=recovery"]
+minimum_password_length = 8
+
+[auth.email]
+enable_signup = true
+enable_confirmations = true
+max_frequency = "1s"
+
+[auth.email.template.confirmation]
+subject = "Sheneba.ge | დაადასტურე ელფოსტა"
+content_path = "./supabase/templates/confirmation.html"
+
+[auth.email.template.recovery]
+subject = "Sheneba.ge | პაროლის აღდგენა"
+content_path = "./supabase/templates/recovery.html"

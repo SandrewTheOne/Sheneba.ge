@@ -2313,6 +2313,54 @@ main.empty-state {
   font-weight: 600;
   text-decoration: underline;
 }
+.auth-text-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 16px;
+}
+.auth-text-actions button {
+  color: var(--green);
+  font-weight: 600;
+  text-decoration: underline;
+}
+.auth-password-field {
+  display: grid;
+  gap: 5px;
+}
+.auth-password-field small {
+  color: var(--muted);
+  font-weight: 400;
+}
+.modal-form > .auth-error {
+  padding: 8px 12px;
+  background: #fff0ee;
+  border-radius: 8px;
+  color: #8f3027;
+}
+.auth-page-panel {
+  max-width: 510px;
+  margin: 20px auto 64px;
+  padding: clamp(18px, 5vw, 32px);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--glass-panel-radius);
+  background: var(--surface);
+  box-shadow: var(--surface-shadow);
+}
+.auth-page-panel h1 {
+  margin-bottom: 20px;
+  font-size: clamp(20px, 4vw, 27px);
+}
+.auth-page-panel > svg,
+.auth-confirmation > svg {
+  color: var(--green);
+}
+.auth-confirmation {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  text-align: center;
+}
 .success-message {
   text-align: center;
   padding: 20px 5px;

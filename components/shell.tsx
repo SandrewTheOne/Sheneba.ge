@@ -28,7 +28,7 @@ export function Logo({ inHeader = false }: { inHeader?: boolean }) {
   );
 }
 export function Header() {
-  const { t, locale, setLocale, favorites, openModal } = useApp();
+  const { t, locale, setLocale, favorites, openModal, account } = useApp();
   const path = usePathname();
   const router = useRouter();
   const [menu, setMenu] = useState(false);
@@ -101,7 +101,7 @@ export function Header() {
             </Link>
           ))}
           <div className="nav-account">
-            {(["login", "register"] as const).map((action) => (
+            {(account ? (["account"] as const) : (["login", "register"] as const)).map((action) => (
               <button
                 key={action}
                 type="button"

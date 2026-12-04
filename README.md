@@ -19,7 +19,16 @@ npm run build
 npm run start -- --port 3000
 ```
 
-Stop the dev server before running a production build: both use `.next`. The app requires no credentials, environment variables, database or external services. All images are served from `public/images`.
+Stop the dev server before running a production build. Both use `.next`. The marketplace pages can run without a backend. Account features require the Supabase settings below. All images are served from `public/images`.
+
+## Account setup
+
+1. Copy `.env.example` to `.env.local` for development. Set `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` from the Supabase project's Connect dialog. Use the publishable key. Set these variables in the hosting environment for deployment as well.
+2. Set `AUTH_SITE_URL` to the application's origin, `http://localhost:3000` for development and `https://sheneba.ge` for production. In Supabase **Authentication → URL Configuration**, set **Site URL** to the production origin when deploying. Add these development redirect URLs: `http://localhost:3000/auth/callback` and `http://localhost:3000/auth/callback?flow=recovery`. Add their `https://sheneba.ge` equivalents for production.
+3. Under **Authentication → Sign In / Providers → Email**, enable email signup and confirmation. Under **Email Templates**, copy `supabase/templates/confirmation.html` into **Confirm signup** and `supabase/templates/recovery.html` into **Reset password**. The templates let users open email links in a different browser from the one that requested the link. The same-browser flow also supports the standard Supabase templates with the callback URLs configured.
+4. Set up custom SMTP for public signup under **Authentication → Emails → SMTP Settings**. Supabase's built-in email service only delivers to the project's authorized team addresses. For development with the [local Supabase CLI](https://supabase.com/docs/guides/local-development), run `supabase start`, use its local API URL and publishable key, and open the Mailpit URL in the CLI output to retrieve test emails.
+
+Supabase Auth stores the email and full name on the account and manages passwords, verification, and recovery. The app keeps the session in HTTP-only cookies. Account setup uses Supabase Auth's managed schema and requires no app database migration.
 
 ## Pages and interactions
 
@@ -29,7 +38,7 @@ Stop the dev server before running a production build: both use `.next`. The app
 - `/company/[id]`: company profile with leadership/team, partners and the shared profile sections.
 - `/projects` and `/pricing`: complete project gallery and plan selection UI.
 
-Georgian is the default language. GE/EN updates all interface copy instantly. Dictionaries live in `locales/ka.json` and `locales/en.json`; bilingual records are in `data/`. Favorites and language preferences persist through `localStorage`. Posted projects are stored under `sheneba-projects`; chat messages and newly added reviews last only for the current session. Login, registration and payment actions display honest demo states and perform no real operations.
+Georgian is the default language. GE/EN updates all interface copy instantly. Dictionaries live in `locales/ka.json` and `locales/en.json`; bilingual records are in `data/`. Favorites and language preferences persist through `localStorage`. Posted projects are stored under `sheneba-projects`; chat messages and newly added reviews last only for the current session. Registration, email verification, login, password recovery, and logout run through Supabase Auth. Plan payments are still demonstrated in the UI.
 
 ## Validation
 
@@ -45,11 +54,11 @@ python scripts/smoke.py
 python scripts/extended-smoke.py
 ```
 
-This checks language switching, URL search, favorites, profiles, review creation, chat, lightboxes, local project saving and the mobile filter drawer. Screenshots go to ignored `validation/`. Browser checks are local Chromium, not a hosted cloud-browser preview.
+These checks cover language switching, URL search, favorites, profiles, review creation, chat, lightboxes, local project saving and the mobile filter drawer. For the complete authentication flow, run `python scripts/auth-smoke.py` against the local Supabase stack with the app and Mailpit running. Screenshots go to ignored `validation/`.
 
 ## Backend integration
 
-Replace the mock data adapters with API calls; keep the `Professional`, `Review` and `Project` types as response contracts. TODO comments identify local auth/project/review actions, chat, contact export, and the maps placeholder. Connect real authentication before treating users or reviews as verified. Add backend validation, storage and delivery for projects and chat, and payment integration before activating paid plans. Current review badges and professional statistics are seed data.
+The `Professional`, `Review` and `Project` types are response contracts for future backend adapters. Projects, reviews and chat still need backend validation, storage, and delivery. Paid plans still need payment integration. Review badges and professional statistics are seed data.
 
 The visual structure follows the Sheneba.ge references in the supplied PDF. Photography and initials are substitutes for the reference's photographs and studio logos, so this is not a pixel-identical reproduction.
 
