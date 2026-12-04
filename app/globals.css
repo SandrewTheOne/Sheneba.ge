@@ -22,7 +22,9 @@
   --hero-action-gap: 14px;
   --glass-panel-radius: 18px;
   --glass-panel-padding-inline: 13px;
-  --header-height: 60px;
+  --header-row-height: 60px;
+  --header-search-space: 0px;
+  --header-height: calc(var(--header-row-height) + var(--header-search-space));
   --header-inset: 10px;
   --header-drop: 8px;
   --header-clearance: calc(var(--header-height) + var(--header-inset));
@@ -220,7 +222,7 @@ small {
 }
 .header {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: var(--hero-action-gap);
   position: sticky;
   top: var(--header-inset);
@@ -242,7 +244,7 @@ small {
   min-width: 0;
   align-items: center;
   gap: clamp(16px, 1.4vw, 22px);
-  height: 100%;
+  height: var(--header-row-height);
   padding-inline: var(--glass-panel-padding-inline);
   position: relative;
 }
@@ -274,43 +276,38 @@ small {
 .header-brand {
   justify-content: center;
   width: var(--hero-primary-width);
-  height: 100%;
+  height: var(--header-row-height);
 }
 .header-brand strong {
   font-size: 25px;
 }
 .header-search {
-  display: none;
-  position: absolute;
-  top: calc(100% + 8px);
-  right: -1px;
+  display: flex;
+  flex: 0 1 208px;
+  min-width: 126px;
   align-items: center;
   gap: 7px;
-  background: #f6fbf8;
+  height: 36px;
+  background: rgb(255 255 255 / 70%);
   border: 1px solid #b9cec0;
-  border-radius: 24px;
-  padding: 3px 6px 3px 14px;
-  width: min(310px, calc(100vw - 32px));
-  height: 46px;
-  box-shadow: 0 8px 24px #163a2633;
+  border-radius: 13px;
+  padding: 3px 4px 3px 10px;
   color: var(--green-dark);
   transition: background 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
-}
-.header-search[data-expanded="true"] {
-  display: flex;
 }
 .header-search:focus-within {
   background: #fafffb;
   border-color: #729c84;
-  box-shadow: 0 0 0 3px #39735528, 0 8px 24px #163a2633;
+  box-shadow: 0 0 0 3px #39735528;
 }
 .header-search input {
+  flex: 1;
   border: none;
   outline: none;
   background: transparent;
   padding: 4px 0;
-  width: 100%;
   font-size: 12px;
+  text-overflow: ellipsis;
 }
 .header-search input::placeholder {
   color: #4c6559;
@@ -321,11 +318,11 @@ small {
 .header-search button {
   display: grid;
   place-items: center;
-  width: 32px;
-  height: 32px;
+  width: 27px;
+  height: 27px;
   padding: 0;
   flex-shrink: 0;
-  border-radius: 50%;
+  border-radius: 8px;
   background: #dcece1;
 }
 .header-search button:hover {
@@ -376,15 +373,6 @@ small {
 .nav-account .button {
   min-height: 34px;
   padding: 5px 12px;
-}
-@media (min-width: 1081px) and (max-width: 1279px) {
-  .header-inner,
-  .nav {
-    gap: 12px;
-  }
-  .nav-account .button {
-    padding-inline: 7px;
-  }
 }
 .header-actions .icon-button {
   border-color: #d0dfd5;
@@ -2533,14 +2521,16 @@ main.empty-state {
 }
 @media (max-width: 1080px) {
   :root {
-    --header-height: 56px;
+    --header-row-height: 56px;
     --header-inset: 8px;
   }
+}
+@media (max-width: 1279px) {
   .header-inner {
     gap: 12px;
   }
-  .header-actions {
-    margin-left: auto;
+  .header-search {
+    margin-inline-start: auto;
   }
   .mobile-menu {
     display: inline-flex;
@@ -2551,7 +2541,7 @@ main.empty-state {
   .nav-open {
     display: flex;
     position: absolute;
-    top: calc(100% + 6px);
+    top: calc(100% + var(--header-search-space) + 6px);
     inset-inline-start: calc(-1 * (var(--hero-primary-width) + var(--hero-action-gap) + 1px));
     inset-inline-end: -1px;
     background: #f6faf7;
@@ -3473,6 +3463,25 @@ main.empty-state {
   outline-offset: 4px;
 }
 @media (max-width: 600px) {
+  :root {
+    --header-search-space: 45px;
+  }
+  .header-actions {
+    margin-inline-start: auto;
+  }
+  .header-search {
+    position: absolute;
+    top: calc(100% + 6px);
+    inset-inline-start: calc(-1 * (var(--hero-primary-width) + var(--hero-action-gap) + 1px));
+    inset-inline-end: -1px;
+    margin-inline-start: 0;
+    height: 38px;
+    background: #f0f7f2;
+    box-shadow: 0 4px 14px #163a2619;
+  }
+  .header-search input {
+    font-size: 16px;
+  }
   .quick-search {
     grid-template-columns: 1fr;
   }
