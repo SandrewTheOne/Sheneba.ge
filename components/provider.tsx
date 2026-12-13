@@ -16,8 +16,8 @@ export type ModalState = {
     | "register"
     | "forgotPassword"
     | "resendConfirmation"
-    | "account"
     | "project"
+    | "post"
     | "chat"
     | "review"
     | "info"
@@ -29,6 +29,7 @@ export type ModalState = {
   title?: string;
   image?: string;
   text?: string;
+  resume?: "project" | "post";
 };
 type Context = {
   locale: Locale;

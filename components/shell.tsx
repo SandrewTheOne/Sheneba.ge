@@ -48,7 +48,7 @@ export function Header() {
   const nav = [
     ["home", "/"],
     ["professionals", "/search"],
-    ["projects", "/#projects"],
+    ["projects", "/projects"],
   ];
   return (
     <header className="header container" data-scrolled={scrolled}>
@@ -92,6 +92,7 @@ export function Header() {
               onClick={() => setMenu(false)}
               className={
                 url === path ||
+                (url === "/projects" && path.startsWith("/projects/")) ||
                 (url === "/search" && path.startsWith("/professional"))
                   ? "active"
                   : ""
@@ -101,7 +102,9 @@ export function Header() {
             </Link>
           ))}
           <div className="nav-account">
-            {(account ? (["account"] as const) : (["login", "register"] as const)).map((action) => (
+            {account ? (
+              <Link className="button" href="/account" onClick={() => setMenu(false)}>{t("account")}</Link>
+            ) : (["login", "register"] as const).map((action) => (
               <button
                 key={action}
                 type="button"
@@ -229,7 +232,6 @@ export function Footer() {
         <span>
           © {new Date().getFullYear()} Sheneba.ge. {t("rights")}
         </span>
-        <span>{t("demo")}</span>
       </div>
     </footer>
   );

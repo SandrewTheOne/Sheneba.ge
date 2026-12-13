@@ -1,30 +1,15 @@
-"use client";
-import { projects } from "@/data/projects";
-import { useApp } from "@/components/provider";
-export default function Page() {
-  const { t, locale, openModal } = useApp();
-  return (
-    <main className="container page-content">
-      <h1 className="page-title">{t("projects")}</h1>
-      <div className="portfolio-grid projects-page">
-        {projects.map((p) => (
-          <button
-            key={p.id}
-            className="portfolio-item"
-            onClick={() =>
-              openModal({
-                type: "projectDetail",
-                title: p.name[locale],
-                image: p.image,
-                id: p.professionalId,
-              })
-            }
-          >
-            <img src={p.image} alt={p.name[locale]} />
-            <strong>{p.name[locale]}</strong>
-          </button>
-        ))}
-      </div>
-    </main>
-  );
+import { WorkGallery } from "@/components/public-work";
+import { listPublishedWork } from "@/lib/members/server";
+import { readPage } from "@/lib/members/types";
+
+export const dynamic = "force-dynamic";
+
+export default async function Page({
+  searchParams,
+}: {
+  searchParams: Promise<{ page?: string }>;
+}) {
+  const page = readPage((await searchParams).page);
+  const result = await listPublishedWork(page);
+  return <WorkGallery page={page} {...result} />;
 }
