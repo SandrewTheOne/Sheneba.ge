@@ -6,12 +6,14 @@ import {
   MAX_NAME_LENGTH,
   MAX_PASSWORD_BYTES,
   MIN_PASSWORD_LENGTH,
+  isValidAuthEmail,
   type AuthMode,
   type AuthResult,
 } from "@/lib/auth";
 
 const errorMessages: Record<string, string> = {
   email_address_invalid: "invalidEmail",
+  email_address_not_authorized: "authEmailUnavailable",
   email_not_confirmed: "emailNotConfirmed",
   invalid_credentials: "invalidCredentials",
   over_email_send_rate_limit: "authRateLimited",
@@ -42,10 +44,7 @@ export async function submitAuth(
     const email = field(data, "email").trim().toLowerCase();
     const password = field(data, "password");
 
-    if (
-      mode !== "resetPassword" &&
-      (email.length > 254 || !/^[^\s@]+@[^\s@]+$/.test(email))
-    ) {
+    if (mode !== "resetPassword" && !isValidAuthEmail(email)) {
       return { error: "invalidEmail" };
     }
     if (mode === "register" || mode === "resetPassword") {
