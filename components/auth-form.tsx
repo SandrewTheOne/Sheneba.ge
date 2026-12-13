@@ -5,9 +5,11 @@ import Link from "next/link";
 import { CheckCircle2, MailCheck } from "lucide-react";
 import { signOut, submitAuth } from "@/app/auth/actions";
 import {
+  MAX_EMAIL_LENGTH,
   MAX_NAME_LENGTH,
   MAX_PASSWORD_BYTES,
   MIN_PASSWORD_LENGTH,
+  isValidAuthEmail,
   type AuthMode,
   type AuthResult,
 } from "@/lib/auth";
@@ -20,6 +22,7 @@ export function AuthForm({ mode }: { mode: AuthMode }) {
   const inFlight = useRef(false);
   const active = useRef(true);
   const passwordHint = useId();
+  const errorId = useId();
   const newPassword = mode === "register" || mode === "resetPassword";
   const needsPassword = mode === "login" || newPassword;
 
@@ -34,6 +37,13 @@ export function AuthForm({ mode }: { mode: AuthMode }) {
     event.preventDefault();
     if (inFlight.current) return;
     const data = new FormData(event.currentTarget);
+    if (
+      mode !== "resetPassword" &&
+      !isValidAuthEmail(String(data.get("email") ?? "").trim())
+    ) {
+      setResult({ error: "invalidEmail" });
+      return;
+    }
     inFlight.current = true;
     setPending(true);
     setResult(null);
@@ -106,8 +116,15 @@ export function AuthForm({ mode }: { mode: AuthMode }) {
             name="email"
             type="email"
             required
-            maxLength={254}
+            maxLength={MAX_EMAIL_LENGTH}
             autoComplete="email"
+            placeholder="name@gmail.com"
+            aria-invalid={error === "invalidEmail" || undefined}
+            aria-describedby={error === "invalidEmail" ? errorId : undefined}
+            onInvalid={() => setResult({ error: "invalidEmail" })}
+            onChange={() => {
+              if (error === "invalidEmail") setResult(null);
+            }}
           />
         </label>
       )}
@@ -141,7 +158,7 @@ export function AuthForm({ mode }: { mode: AuthMode }) {
         </label>
       )}
       {(error || authAvailable === false) && (
-        <p className="auth-error" role="alert">
+        <p id={errorId} className="auth-error" role="alert">
           {t(error ?? "authUnavailable")}
         </p>
       )}
