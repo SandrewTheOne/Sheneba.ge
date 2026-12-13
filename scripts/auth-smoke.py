@@ -49,7 +49,7 @@ def wait_for_link(email, kind):
 
 
 def login(page, email, password):
-    page.get_by_role("button", name="Log in", exact=True).click()
+    page.get_by_role("banner").get_by_role("button", name="Log in", exact=True).click()
     dialog = page.get_by_role("dialog")
     dialog.get_by_label("Email", exact=True).fill(email)
     dialog.get_by_label("Password", exact=True).fill(password)
@@ -58,8 +58,8 @@ def login(page, email, password):
 
 
 def logout(page):
-    page.get_by_role("button", name="My account", exact=True).click()
-    page.get_by_role("dialog").get_by_role("button", name="Log out", exact=True).click()
+    page.get_by_role("link", name="My account", exact=True).click()
+    page.get_by_role("button", name="Log out", exact=True).click()
     expect(page.get_by_role("banner").get_by_role("button", name="Log in", exact=True)).to_be_visible()
 
 
@@ -116,7 +116,7 @@ with sync_playwright() as playwright:
     expect(login(page, email, "wrong-password").get_by_role("alert")).to_have_text("The email or password is incorrect.")
     page.keyboard.press("Escape")
     login(page, email, password)
-    expect(page.get_by_role("banner").get_by_role("button", name="My account")).to_be_visible()
+    expect(page.get_by_role("banner").get_by_role("link", name="My account")).to_be_visible()
     logout(page)
 
     page.get_by_role("banner").get_by_role("button", name="Log in", exact=True).click()
@@ -137,7 +137,7 @@ with sync_playwright() as playwright:
     expect(login(verified, email, password).get_by_role("alert")).to_have_text("The email or password is incorrect.")
     verified.keyboard.press("Escape")
     login(verified, email, new_password)
-    expect(verified.get_by_role("banner").get_by_role("button", name="My account")).to_be_visible()
+    expect(verified.get_by_role("banner").get_by_role("link", name="My account")).to_be_visible()
     browser.close()
 
 print("PASS: registration, password validation, cross-browser email verification, persistent cookies, login, logout, invalid link, and password reset")

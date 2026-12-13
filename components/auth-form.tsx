@@ -15,7 +15,7 @@ import {
 } from "@/lib/auth";
 import { useApp } from "./provider";
 
-export function AuthForm({ mode }: { mode: AuthMode }) {
+export function AuthForm({ mode, resume }: { mode: AuthMode; resume?: "project" | "post" }) {
   const { t, closeModal, openModal, setAccount, authAvailable } = useApp();
   const [result, setResult] = useState<AuthResult | null>(null);
   const [pending, setPending] = useState(false);
@@ -51,7 +51,10 @@ export function AuthForm({ mode }: { mode: AuthMode }) {
       const response = await submitAuth(mode, data);
       if ("account" in response) {
         setAccount(response.account);
-        if (mode !== "resetPassword" && active.current) closeModal();
+        if (mode !== "resetPassword" && active.current) {
+          if (resume) openModal({ type: resume });
+          else closeModal();
+        }
       }
       setResult(response);
     } catch {
@@ -70,7 +73,7 @@ export function AuthForm({ mode }: { mode: AuthMode }) {
         <p>{t(result.notice)}</p>
         <button
           className="button outline"
-          onClick={() => openModal({ type: "login" })}
+          onClick={() => openModal({ type: "login", resume })}
         >
           {t("login")}
         </button>
@@ -175,13 +178,13 @@ export function AuthForm({ mode }: { mode: AuthMode }) {
         <div className="auth-text-actions">
           <button
             type="button"
-            onClick={() => openModal({ type: "forgotPassword" })}
+            onClick={() => openModal({ type: "forgotPassword", resume })}
           >
             {t("forgotPassword")}
           </button>
           <button
             type="button"
-            onClick={() => openModal({ type: "resendConfirmation" })}
+            onClick={() => openModal({ type: "resendConfirmation", resume })}
           >
             {t("resendConfirmation")}
           </button>
@@ -196,7 +199,7 @@ export function AuthForm({ mode }: { mode: AuthMode }) {
               : ""}{" "}
           <button
             type="button"
-            onClick={() => openModal({ type: alternative })}
+            onClick={() => openModal({ type: alternative, resume })}
           >
             {t(alternative)}
           </button>
@@ -206,16 +209,12 @@ export function AuthForm({ mode }: { mode: AuthMode }) {
   );
 }
 
-export function AccountPanel() {
-  const { t, account, closeModal, setAccount } = useApp();
+export function AccountSignOut() {
+  const { t, setAccount } = useApp();
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  if (!account) return null;
-
   return (
-    <div className="modal-form">
-      {account.name && <h3>{account.name}</h3>}
-      <p>{account.email}</p>
+    <div className="account-signout">
       {error && (
         <p className="auth-error" role="alert">
           {t(error)}
@@ -230,10 +229,7 @@ export function AccountPanel() {
           try {
             const failure = await signOut();
             if (failure) setError(failure);
-            else {
-              setAccount(null);
-              closeModal();
-            }
+            else setAccount(null);
           } catch {
             setError("authFailed");
           } finally {

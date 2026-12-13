@@ -83,11 +83,7 @@ with sync_playwright() as p:
  page.keyboard.press('Escape')
  page.goto('http://127.0.0.1:3000/',wait_until='networkidle')
  page.get_by_role('button',name='Post a project',exact=True).first.click()
- page.get_by_label('Project title',exact=True).fill('Test house project')
- page.get_by_role('dialog').get_by_label('Budget / m²',exact=True).fill('20')
- page.get_by_label('Description',exact=True).fill('A house project for the demo flow.')
- page.get_by_role('button',name='Save project',exact=True).click()
- assert len(page.evaluate('JSON.parse(localStorage.getItem("sheneba-projects"))'))==1
+ assert page.get_by_role('dialog').get_by_role('button',name='Log in',exact=True).is_visible()
  page.keyboard.press('Escape')
  page.set_viewport_size({'width':390,'height':844})
  page.screenshot(path=str(out/'home-mobile.png'),full_page=True)

@@ -3,8 +3,8 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { X, Star, Send, CheckCircle2, MessageCircle } from "lucide-react";
 import { useApp } from "./provider";
 import { professionals } from "@/data/professionals";
-import { categories, projectTypes, locations } from "@/data/categories";
-import { AccountPanel, AuthForm } from "./auth-form";
+import { AuthForm } from "./auth-form";
+import { WorkForm } from "./work-form";
 export function Modals() {
   const { modal, closeModal, t, locale } = useApp();
   return modal ? (
@@ -20,7 +20,6 @@ function Modal({ onClose }: { onClose: () => void }) {
     [],
   );
   const [ratings, setRatings] = useState([5, 5, 5, 5]);
-  const [error, setError] = useState("");
   useEffect(() => {
     const d = dialog.current;
     d?.showModal();
@@ -38,8 +37,8 @@ function Modal({ onClose }: { onClose: () => void }) {
     register: t("register"),
     forgotPassword: t("forgotPassword"),
     resendConfirmation: t("resendConfirmation"),
-    account: t("account"),
-    project: t("projectTitle"),
+    project: t("postProject"),
+    post: t("newPost"),
     chat: p?.name[locale] || t("chat"),
     review: t("leaveReview"),
     info: modal.title || "",
@@ -51,29 +50,6 @@ function Modal({ onClose }: { onClose: () => void }) {
   function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
-    setError("");
-    // TODO: Replace the demo project and review adapters with backend APIs.
-    if (modal?.type === "project") {
-      try {
-        const existing = JSON.parse(
-          localStorage.getItem("sheneba-projects") || "[]",
-        );
-        localStorage.setItem(
-          "sheneba-projects",
-          JSON.stringify([
-            ...existing,
-            {
-              ...Object.fromEntries(data),
-              id: crypto.randomUUID(),
-              createdAt: new Date().toISOString(),
-            },
-          ]),
-        );
-      } catch {
-        setError(t("required"));
-        return;
-      }
-    }
     if (modal?.type === "review" && p) {
       const r = {
         id: crypto.randomUUID(),
@@ -173,74 +149,16 @@ function Modal({ onClose }: { onClose: () => void }) {
       ) : success ? (
         <div className="success-message" role="status">
           <CheckCircle2 size={48} />
-          <h3>
-            {t(
-              modal.type === "project"
-                ? "projectSuccess"
-                : "reviewSuccess",
-            )}
-          </h3>
+          <h3>{t("reviewSuccess")}</h3>
           <button className="button" onClick={onClose}>
             {t("close")}
           </button>
         </div>
-      ) : modal.type === "account" ? (
-        <AccountPanel />
       ) : modal.type === "login" || modal.type === "register" ||
           modal.type === "forgotPassword" || modal.type === "resendConfirmation" ? (
-        <AuthForm mode={modal.type} />
-      ) : modal.type === "project" ? (
-        <form className="modal-form" onSubmit={submit}>
-          <p className="notice">{t("demo")}</p>
-          <label>
-            {t("projectName")}
-            <input name="title" required />
-          </label>
-          <div className="form-row">
-            <label>
-              {t("need")}
-              <select name="category">
-                {categories.map((c) => (
-                  <option value={c.id} key={c.id}>
-                    {c.profession[locale]}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label>
-              {t("projectType")}
-              <select name="type">
-                {projectTypes.map((c) => (
-                  <option value={c.id} key={c.id}>
-                    {c.name[locale]}
-                  </option>
-                ))}
-              </select>
-            </label>
-          </div>
-          <div className="form-row">
-            <label>
-              {t("location")}
-              <select name="location">
-                {locations.map((l) => (
-                  <option key={l.id} value={l.id}>
-                    {l.name[locale]}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label>
-              {t("budget")}
-              <input name="budget" type="number" min="0" required />
-            </label>
-          </div>
-          <label>
-            {t("description")}
-            <textarea name="description" rows={4} required />
-          </label>
-          <p role="alert">{error}</p>
-          <button className="button">{t("sendProject")}</button>
-        </form>
+        <AuthForm mode={modal.type} resume={modal.resume} />
+      ) : modal.type === "project" || modal.type === "post" ? (
+        <WorkForm kind={modal.type} />
       ) : modal.type === "review" ? (
         <form className="modal-form" onSubmit={submit}>
           <label>
